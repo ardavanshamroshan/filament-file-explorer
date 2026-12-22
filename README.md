@@ -1,8 +1,6 @@
-<p align="center">
-  <a href="https://ardavanshamroshan.github.io/filament-file-explorer/" class="filament-hidden">
-    <img src="https://raw.githubusercontent.com/ardavanshamroshan/filament-file-explorer/main/docs/images/cover.png" alt="Filament File Explorer — Finder-style files for Filament" width="920">
-  </a>
-</p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/ardavanshamroshan/filament-file-explorer/main/.github/readme/banner.png" alt="Filament File Explorer" width="100%">
+</div>
 
 <h1 align="center">Filament File Explorer</h1>
 
@@ -28,6 +26,16 @@
 </p>
 
 ---
+
+## Give each project its own files
+
+Suppose a Filament panel manages projects. An editor needs to open one project, upload a brief and find it again from that record.
+
+1. [Install the plugin](#installation) and register it in the panel.
+2. [Connect the Project model and resource](#quickstart) to the explorer.
+3. Open the same project again and check that its file is still there. Check another record against your [access rules](https://ardavanshamroshan.github.io/filament-file-explorer/guide/authorization.html).
+
+The [model tests](tests/Feature/HasFileExplorerTest.php) and [Livewire tests](tests/Feature/Livewire/FileExplorerTest.php) show how the package exercises these components. For an existing media library, check which migrations are already installed before publishing them again.
 
 ## Navigation
 
@@ -56,6 +64,12 @@
 
 ## Screenshots
 
+<p align="center">
+  <a href="https://ardavanshamroshan.github.io/filament-file-explorer/" class="filament-hidden">
+    <img src="https://raw.githubusercontent.com/ardavanshamroshan/filament-file-explorer/main/docs/images/cover.png" alt="Filament File Explorer — Finder-style files for Filament" width="920">
+  </a>
+</p>
+
 | Grid | List + Get Info |
 |------|-----------------|
 | ![Grid](docs/images/explorer-grid.png) | ![List](docs/images/explorer-list.png) |
@@ -81,6 +95,8 @@
 ---
 
 ## Installation
+
+Use a development copy first. Review migration changes and back up any customized published assets before using `--force`.
 
 ```bash
 composer require ardavan/filament-file-explorer:"^0.5" -W
@@ -124,6 +140,8 @@ php artisan filament:assets
 ---
 
 ## Quickstart
+
+This example assumes an existing `Project` model, `projects` table and `ProjectResource`. Add the trait to your model.
 
 ```php
 use Ardavan\FilamentFileExplorer\Models\Concerns\HasFileExplorer;
