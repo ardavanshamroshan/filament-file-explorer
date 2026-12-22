@@ -8,7 +8,8 @@
 
 <p align="center">
   <strong>Finder-style file manager for Filament v4 &amp; v5</strong><br>
-  Powered by Spatie Media Library · Livewire · Tailwind
+  Powered by Spatie Media Library · Livewire · Tailwind<br>
+  Listed as <a href="https://filamentphp.com/plugins/ardavan-shamroshan-file-explorer">Media File Explorer in the Filament directory</a>
 </p>
 
 <p align="center">
