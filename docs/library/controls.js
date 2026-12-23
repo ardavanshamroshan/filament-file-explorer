@@ -55,10 +55,10 @@ function searchLabels() {
   }
   const name=names[key]
   const scope=name ? name[0]+' docs' : 'developer library'
-  const title=name?.[1] || name?.[0]
+  const title=name?.[1] || name?.[0] || 'کتابخانهٔ توسعه‌دهنده'
   return fa ? {
-    dir:'rtl',short:'جستجو در '+title,label:'جستجو در مستندات '+title,close:'بستن جستجو',
-    hint:'صفحه‌ها، بخش‌ها و مثال‌های '+title+' را جستجو کنید.',empty:'نتیجه‌ای پیدا نشد.'
+    dir:'rtl',short:'جستجو در '+title,label:name?'جستجو در مستندات '+title:'جستجو در کتابخانه',close:'بستن جستجو',
+    hint:!name?'دوره‌ها، بسته‌ها و راهنماها را جستجو کنید.':'صفحه‌ها، بخش‌ها و مثال‌های '+title+' را جستجو کنید.',empty:'نتیجه‌ای پیدا نشد.'
   } : {
     dir:'ltr',short:'Search '+(name?.[0] || 'the library'),label:'Search the '+scope,close:'Close search',
     hint:name ? 'Search pages, sections, and examples in the '+scope+'.' :
@@ -234,15 +234,36 @@ export function connect({switchTheme,searchDocs}={}) {
   const directory=searchDocs ? null : directorySearch()
   const stop=searchDocs ? observeReaderSearch() : ()=>directory.box.remove()
   const openSearch=searchDocs || directory.open
+  // Localized indexes use the same section ids, including the active filter.
+  function syncLanguageTarget(picker){
+    const other=picker.querySelector('[data-alternate]')
+    if(other)other.hash=location.hash
+  }
   listen(document,'keydown',e=>{
-    if(e.key==='Escape')get('.languages')?.removeAttribute('open')
+    const menu=get('.languages[open]')
+    if(e.key==='Escape' && menu){
+      menu.open=false
+      menu.querySelector('summary').focus()
+    }
+    if(e.key==='ArrowDown' && e.target.closest('.languages summary')){
+      e.preventDefault()
+      const picker=e.target.closest('.languages')
+      syncLanguageTarget(picker)
+      picker.open=true
+      picker.querySelector('a')?.focus()
+    }
     if(directory&&!directory.box.open&&!e.target.closest('input,textarea,[contenteditable]')&&(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){
       e.preventDefault();openSearch()
     }
   })
+  listen(document,'focusin',e=>{
+    if(!e.target.closest('.languages'))get('.languages[open]')?.removeAttribute('open')
+  })
   listen(document,'click',e=>{
     const t=e.target
-    if(!t.closest('.languages summary'))get('.languages')?.removeAttribute('open')
+    const picker=t.closest('.languages')
+    if(picker && t.closest('summary'))syncLanguageTarget(picker)
+    else get('.languages[open]')?.removeAttribute('open')
     if(t.closest('.open-search'))openSearch()
     if(t.closest('.to-top'))window.scrollTo(0,0)
     if(t.closest('.switch-theme')){
