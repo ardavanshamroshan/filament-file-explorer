@@ -424,3 +424,101 @@ html body .journal .mast .nav-links{font-size:14px;letter-spacing:-.01em;gap:24p
 html body .Layout .vp-doc button.copy, html body .md-typeset .md-clipboard {border-radius:0}
 html body :is(.Layout .vp-doc button.copy,.md-typeset .md-clipboard):focus-visible {outline:2px solid var(--link-color)}
 html body .journal .mast .open-search kbd .ctrl{font-size:13px}
+
+/* Search shares a single frame across directory, VitePress and Material pages.
+   Scope Material overrides to its open state so the closed input stays in the rail. */
+html:has(dialog.search-dialog[open]){overflow:hidden}
+dialog.search-dialog::backdrop,html body .VPLocalSearchBox .backdrop,
+#__search:checked ~ .md-header .md-search__overlay{
+  background:light-dark(rgb(33 32 28 / .3),rgb(0 0 0 / .6));backdrop-filter:none;
+  position:fixed;inset:0;display:block;opacity:1;visibility:visible;pointer-events:auto;
+}
+.md-search__inner :is(.search-hint,.search-escape){display:none}
+html body :is(dialog.search-dialog[open],.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner){
+  box-sizing:border-box;display:flex;flex-direction:column;gap:0;overflow:hidden;
+  width:min(640px,100% - 32px);max-width:none;height:auto;max-height:calc(88dvh - 16px);
+  inset:0 0 auto;margin:12vh auto 0;padding:0;align-self:flex-start;
+  border:1px solid var(--hairline);border-radius:0;box-shadow:none;
+  color:var(--text-main);background:light-dark(white,#111110);
+  font:400 14px/20px 'Timeless Sans',Estedad,sans-serif;letter-spacing:normal;
+  --search-dim:light-dark(#83837c,#aaa9a3);
+  --search-selected:color-mix(in srgb,var(--link-color) 7%,transparent);
+  --vp-local-search-highlight-bg:var(--link-color);
+  --vp-local-search-highlight-text:var(--page);
+}
+html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) > form{
+  display:flex;align-items:center;gap:10px;box-sizing:border-box;flex:none;
+  padding:0 16px;margin:0;height:48px;width:100%;background:transparent;
+  border:0;border-bottom:1px solid var(--hairline);border-radius:0;box-shadow:none;
+  color:var(--search-dim);font:inherit;
+}
+html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form input{
+  flex:1;box-sizing:border-box;width:0;min-width:0;height:100%;border:0;border-radius:0;
+  background:transparent;padding:0;margin:0;outline:none;box-shadow:none;
+  font:inherit;letter-spacing:normal;appearance:none;color:var(--text-main);caret-color:currentColor;
+}
+html body :is(.search-dialog,.VPLocalSearchBox,#__search:checked ~ .md-header .md-search__inner) input::placeholder{
+  color:var(--search-dim);opacity:1;
+}
+html body :is(.search-dialog,.VPLocalSearchBox,#__search:checked ~ .md-header .md-search__inner) :is(.search-escape,.back-button){
+  display:block;order:5;cursor:pointer;background:none;padding:0 4px;margin-inline-end:-4px;
+  height:36px;border:0;border-radius:0;font:400 11px/1 'IBM Plex Mono',monospace;
+  color:var(--search-dim);letter-spacing:0;
+}
+html body :is(.search-dialog,.VPLocalSearchBox,#__search:checked ~ .md-header .md-search__inner) :is(.search-escape,.back-button):is(:hover,:focus-visible){
+  color:var(--text-main);text-decoration:underline;
+}
+html body :is(.search-dialog,.VPLocalSearchBox,#__search:checked ~ .md-header .md-search__inner) .search-hint:not([hidden]),
+html body .VPLocalSearchBox .results li.no-results{
+  display:grid;place-items:center;box-sizing:border-box;min-height:84px;padding:20px 16px;
+  margin:0;text-align:center;color:var(--search-dim);font:inherit;overflow-wrap:anywhere;
+}
+html body .VPLocalSearchBox .results li.no-results{display:block;padding-block:32px}
+html body :is(.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form:has(input:not(:placeholder-shown)) + .search-hint,
+html body .VPLocalSearchBox .search-keyboard-shortcuts,
+html body .VPLocalSearchBox .search-bar:has(input:placeholder-shown) .search-actions:not(.before),
+html body .VPLocalSearchBox .search-bar:has(input:placeholder-shown) ~ .results,
+#__search:checked ~ .md-header .md-search__form:has(input:placeholder-shown) ~ .md-search__output,
+#__search:checked ~ .md-header .md-search__form:has(input:placeholder-shown) .md-search__options{display:none}
+html body .VPLocalSearchBox .search-actions.before{display:flex;order:5}
+html body .VPLocalSearchBox .search-bar label{display:flex;align-items:center}
+html body .VPLocalSearchBox .search-bar .search-icon{display:block;margin:0;width:16px;height:16px;color:inherit}
+html body .VPLocalSearchBox .search-actions button:not(.back-button){padding:5px}
+html body :is(.VPLocalSearchBox .shell,dialog.search-dialog) ul.results{
+  margin:0;padding:0;gap:0;overflow:auto;overscroll-behavior:contain;list-style:none;
+}
+html body :is(.VPLocalSearchBox .shell,dialog.search-dialog) .results > li{margin:0;padding:0}
+html body :is(.VPLocalSearchBox .shell,dialog.search-dialog) .results > li + li{border-top:1px solid var(--hairline)}
+html body :is(.VPLocalSearchBox .shell,dialog.search-dialog) .results > li > a{
+  display:block;border:0;border-inline-start:2px solid transparent;border-radius:0;
+  padding:12px 16px;color:var(--text-main);font:inherit;text-decoration:none;overflow-wrap:anywhere;
+}
+html body .VPLocalSearchBox .shell .result > div{margin:0}
+html body .VPLocalSearchBox .shell .result .excerpt{opacity:1;max-height:88px}
+html body .VPLocalSearchBox .shell .result .excerpt-wrapper:has(.excerpt:empty){display:none}
+html body .VPLocalSearchBox .search-input::-webkit-search-cancel-button{display:none}
+html body .VPLocalSearchBox .shell .result .title{min-width:0}
+html body .VPLocalSearchBox .shell .result .titles{font-size:14px;line-height:20px}
+html body .VPLocalSearchBox .shell .result.selected,
+html body dialog.search-dialog .results li[aria-selected=true] a,
+#__search:checked ~ .md-header .md-search-result__link:is(:hover,:focus,[data-md-state=active]){
+  background:var(--search-selected);color:var(--link-color);border-inline-start-color:var(--link-color);
+}
+html body .VPLocalSearchBox .shell .result.selected :is(.titles,.title-icon),
+#__search:checked ~ .md-header .md-search-result mark{color:var(--link-color)}
+#__search:checked ~ .md-header .md-search__inner{position:fixed;transform:none;transition:none;z-index:3}
+#__search:checked ~ .md-header .md-search__form label.md-search__icon{
+  position:static;order:-1;width:16px;height:16px;color:inherit;display:flex;margin:0;padding:0;
+}
+#__search:checked ~ .md-header .md-search__icon svg:first-child{display:block;transform:none;width:16px;height:16px;opacity:1}
+#__search:checked ~ .md-header :is(.md-search__suggest,.md-search__form label svg+svg){display:none}
+#__search:checked ~ .md-header .md-search__options{position:static;display:flex;align-items:center}
+#__search:checked ~ .md-header .md-search__output{position:static;height:auto;overflow:auto;box-shadow:none;overscroll-behavior:contain}
+#__search:checked ~ .md-header :is(.md-search__output,.md-search__scrollwrap,.md-search-result,.md-search-result__meta){
+  background:transparent;max-height:none;border-radius:0;
+}
+#__search:checked ~ .md-header .md-search-result__meta{color:var(--text-sub);font:inherit;padding:12px 16px;height:auto}
+@media (max-width:640px){
+  html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form input{font-size:16px}
+  html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form input::placeholder{font-size:14px;text-overflow:ellipsis}
+}

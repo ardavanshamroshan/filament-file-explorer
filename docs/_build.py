@@ -349,7 +349,7 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 {partial("guide" if prefix else "head")}
 {'<link rel="stylesheet" href="../library/reader-theme.css">' if prefix else ''}
 <link rel="stylesheet" href="{css_href}">
-<link rel="stylesheet" href="{prefix}library/compact.css">
+<link rel="stylesheet" href="{prefix}library/compact.css?v=search">
 <script defer src="{js_href}"></script>
 </head>
 <body data-project="filament" class="{'Layout plugin-reader' if prefix else 'plugin-home'}">

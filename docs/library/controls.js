@@ -45,6 +45,157 @@ export function syncHeading() {
   setSections(list,levels.filter(Boolean))
 }
 
+function searchLabels() {
+  const fa=document.documentElement.lang.startsWith('fa') || !!document.querySelector('.journal[dir=rtl]')
+  const key=document.querySelector('[data-project]')?.dataset.project || 'library'
+  const names={
+    data:['Database Engineering','مهندسی پایگاه داده'],systems:['System Design','طراحی سیستم'],
+    patterns:['Design Patterns','الگوهای طراحی'],ai:['AI Skills','مهارت‌های هوش مصنوعی'],
+    filament:['Filament File Explorer'],pydd:['pydd'],pydump:['pydump']
+  }
+  const name=names[key]
+  const scope=name ? name[0]+' docs' : 'developer library'
+  const title=name?.[1] || name?.[0]
+  return fa ? {
+    dir:'rtl',short:'جستجو در '+title,label:'جستجو در مستندات '+title,close:'بستن جستجو',
+    hint:'صفحه‌ها، بخش‌ها و مثال‌های '+title+' را جستجو کنید.',empty:'نتیجه‌ای پیدا نشد.'
+  } : {
+    dir:'ltr',short:'Search '+(name?.[0] || 'the library'),label:'Search the '+scope,close:'Close search',
+    hint:name ? 'Search pages, sections, and examples in the '+scope+'.' :
+      'Search courses, packages, and guides in the developer library.',empty:'No results found.'
+  }
+}
+
+function placeholder(labels) {
+  return matchMedia('(max-width:380px)').matches ? labels.short : labels.label
+}
+
+function describeSearch(panel,input,close) {
+  const labels=searchLabels()
+  panel.dir=labels.dir
+  input.placeholder=placeholder(labels)
+  input.setAttribute('aria-label',labels.label)
+  close.setAttribute('aria-label',labels.close)
+  close.title=labels.close
+  const hint=document.createElement('p')
+  hint.className='search-hint'
+  hint.setAttribute('role','status')
+  hint.textContent=labels.hint
+  input.closest('form').after(hint)
+  return {labels,hint}
+}
+
+// VitePress mounts the search overlay lazily as a direct child of body.
+function observeReaderSearch() {
+  const observer=new MutationObserver(()=>{
+    const input=document.getElementById('localsearch-input')
+    const panel=input?.closest('.shell')
+    if(!panel || panel.querySelector('.search-hint'))return
+    const close=panel.querySelector('.back-button')
+    close.type='button'
+    close.textContent='ESC'
+    const {labels}=describeSearch(panel,input,close)
+    panel.querySelector('#localsearch-label').setAttribute('aria-label',labels.label)
+  })
+  observer.observe(document.body,{childList:true})
+  return ()=>observer.disconnect()
+}
+
+// Material keeps its search input in the sidebar while the dialog is closed.
+export function setupPackageSearch() {
+  const toggle=document.getElementById('__search')
+  const panel=document.querySelector('.md-search__inner')
+  if(!panel || !toggle)return
+  const input=panel.querySelector('input')
+  const original=input.placeholder
+  const close=document.createElement('button')
+  close.type='button'
+  close.className='search-escape'
+  close.textContent='ESC'
+  close.onclick=()=>toggle.click()
+  input.form.append(close)
+  const {labels}=describeSearch(panel,input,close)
+  function update(){
+    input.placeholder=toggle.checked ? placeholder(labels) : original
+    if(toggle.checked)input.focus()
+    else if(input.value)input.form.reset()
+  }
+  toggle.addEventListener('change',update)
+  update()
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault()
+      if(!toggle.checked)toggle.click()
+      input.focus()
+    }
+  })
+}
+
+function directorySearch(){
+  const box=document.createElement('dialog')
+  box.className='search-dialog'
+  box.innerHTML=`<form class="search-box">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input type="search" autofocus autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="directory-results" aria-expanded="false">
+    <button class="search-escape" type="button">ESC</button>
+  </form><ul class="results" role="listbox" id="directory-results"></ul>`
+  document.body.append(box)
+  const input=box.querySelector('input'),results=box.lastChild,close=box.querySelector('button')
+  const {labels,hint}=describeSearch(box,input,close)
+  box.setAttribute('aria-label',labels.label)
+  let selected
+  function select(item,scroll=false){
+    if(selected===item)return
+    selected?.setAttribute('aria-selected','false')
+    selected=item
+    if(!item)return input.removeAttribute('aria-activedescendant')
+    selected.setAttribute('aria-selected','true')
+    input.setAttribute('aria-activedescendant',item.id)
+    if(scroll)item.scrollIntoView({block:'nearest'})
+  }
+  function match() {
+    results.replaceChildren()
+    const query=input.value.toLowerCase().trim()
+    if(query)for(const entry of document.querySelectorAll('.topics li a, [data-doc-link]')){
+      const slug=entry.dataset.docLink
+      const extra=slug ? document.querySelector('[data-doc-panel="'+slug+'"]')?.textContent : ''
+      if(!(entry.textContent+' '+(extra||'')).toLowerCase().includes(query))continue
+      const a=document.createElement('a')
+      a.href=entry.href
+      a.textContent=(entry.querySelector('h3')||entry).textContent.trim()
+      a.tabIndex=-1
+      a.onclick=()=>box.close()
+      const li=document.createElement('li')
+      li.id='directory-result-'+results.childElementCount
+      li.setAttribute('role','option')
+      li.onpointermove=()=>select(li)
+      li.append(a)
+      results.append(li)
+    }
+    const found=!!results.childElementCount
+    hint.hidden=found
+    hint.textContent=found?'':query?labels.empty:labels.hint
+    input.setAttribute('aria-expanded',String(found))
+    results.scrollTop=0
+    select(results.firstElementChild)
+  }
+  input.oninput=match
+  input.onkeydown=e=>{
+    if(e.isComposing)return
+    if(e.key==='Escape'){e.preventDefault();box.close();return}
+    if(!selected)return
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault()
+      select(e.key==='ArrowDown' ? selected.nextElementSibling||results.firstElementChild :
+        selected.previousElementSibling||results.lastElementChild,true)
+    }
+  }
+  input.form.onsubmit=e=>{e.preventDefault();selected?.firstChild.click()}
+  close.onclick=()=>box.close()
+  box.onclick=e=>{if(e.target===box)box.close()}
+  return {box,open:()=>{input.placeholder=placeholder(labels);input.value='';match();box.showModal();input.focus()}}
+}
+
 export function connect({switchTheme,searchDocs}={}) {
   const root=document.documentElement
   const get=sel=>document.querySelector(sel)
@@ -80,39 +231,12 @@ export function connect({switchTheme,searchDocs}={}) {
       if(label)setSections(get('.frame > .path-trail ol'),[{label}])
     }
   }
-  const box=document.createElement('dialog')
-  box.className='journal search-dialog'
-  box.innerHTML='<form method="dialog" class="search-box"><span class="lens" aria-hidden="true"></span><input type="search" aria-label="Search" placeholder="Search articles and topics…" autofocus><button aria-label="Close search">×</button></form><p class="search-status" role="status"></p><ul class="results"></ul>'
-  document.body.append(box)
-  const input=box.querySelector('input'),results=box.lastChild
-  function match() {
-    results.replaceChildren()
-    const links=all('.topics li a, [data-doc-link]')
-    for(const entry of links) {
-      const slug=entry.dataset.docLink
-      const extra=slug ? get('[data-doc-panel="'+slug+'"]')?.textContent : ''
-      if(!(entry.textContent+extra).toLowerCase().includes(input.value.toLowerCase().trim())) continue
-      const a=document.createElement('a')
-      a.href=entry.href
-      a.textContent=(entry.querySelector('h3')||entry).textContent
-      a.onclick=()=>box.close()
-      const li=document.createElement('li')
-      li.append(a); results.append(li)
-    }
-    box.querySelector('.search-status').textContent=results.childElementCount?'Search results':'No results'
-  }
-  function openSearch() {
-    if(searchDocs)return searchDocs()
-    input.value='';match();box.showModal();input.focus()
-  }
-  input.oninput=match
-  box.querySelector('form').onsubmit=e=>{
-    if(document.activeElement===input && input.value.trim()) {e.preventDefault();results.querySelector('a')?.click()}
-  }
-  box.onclick=e=>{if(e.target===box)box.close()}
+  const directory=searchDocs ? null : directorySearch()
+  const stop=searchDocs ? observeReaderSearch() : ()=>directory.box.remove()
+  const openSearch=searchDocs || directory.open
   listen(document,'keydown',e=>{
     if(e.key==='Escape')get('.languages')?.removeAttribute('open')
-    if(!searchDocs&&!box.open&&!e.target.closest('input,textarea,[contenteditable]')&&(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){
+    if(directory&&!directory.box.open&&!e.target.closest('input,textarea,[contenteditable]')&&(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){
       e.preventDefault();openSearch()
     }
   })
@@ -138,5 +262,5 @@ export function connect({switchTheme,searchDocs}={}) {
   })
   listen(window,'hashchange',followHash)
   if(location.hash)followHash()
-  return ()=>{ac.abort();box.remove()}
+  return ()=>{ac.abort();stop()}
 }

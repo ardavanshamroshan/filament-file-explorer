@@ -20,8 +20,6 @@
 .journal .intro .browse span{color:inherit}
 .journal .brand img{border-radius:0}
 .journal .open-search{background:none;border:none}
-.journal .search-box input{width:0}
-.journal .search-box button,.journal .search-box input{background:transparent}
 .journal .author{display:flex;align-items:center;gap:24px;padding:32px var(--pad);border-block-start:1px solid var(--rule)}
 .journal .author img{border-radius:50%}
 .journal .author h2{font-size:22px;font-weight:550;letter-spacing:-.035em}
@@ -43,14 +41,11 @@ html.dark .journal{--paper:#111110;--ink:#eeeeec;--muted:#b5b3ad;--rule:#30302d;
 @media(max-width:390px){.journal .archive-head>span{max-width:110px}}
 body:has(div.journal){margin:0;background:#fff}
 html.dark body:has(div.journal){background:#111110;color-scheme:dark}
-dialog.journal.search-dialog{margin:min(14vh,100px) auto auto}
-dialog.journal.search-dialog:not([open]){display:none}
 .languages{position:relative}
 .languages summary{list-style:none;cursor:pointer}
 .languages summary::-webkit-details-marker{display:none}
 .languages>div{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:12;min-width:160px;padding:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #21201c14}
 .languages a{display:block;padding:7px 10px;text-align:right}
 .languages a:hover{text-decoration:underline}
-.journal .search-box{margin:0}
 .journal .archive-head h2{overflow-wrap:anywhere}
 @media(max-width:365px){.journal .mast-inner .nav-links{column-gap:18px}}
