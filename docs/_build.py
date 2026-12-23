@@ -358,7 +358,7 @@ def header(prefix: str, active: str | None = None) -> str:
         <span class="plugin-mark"><img src="{prefix}images/logo.png" alt="" width="32" height="32" decoding="async"></span>
         <span class="plugin-title">File Explorer<small>for Filament</small></span>
       </a>
-      <a class="filament-logo-link" href="https://filamentphp.com" target="_blank" rel="noopener noreferrer">Filament</a>
+      <a class="filament-logo-link" href="https://ardavanshamroshan.github.io/#packages">Packages ↗</a>
       <nav class="nav-desktop" aria-label="Primary">
         {nav_link(home if not prefix else f"{prefix}", "Home", active == "home")}
         {nav_link(features, "Features")}
@@ -380,6 +380,7 @@ def header(prefix: str, active: str | None = None) -> str:
   <div class="mobile-overlay" data-mobile-menu data-menu-close hidden></div>
   <div class="mobile-panel" data-mobile-menu hidden>
     <div class="mobile-handle"></div>
+    <a href="https://ardavanshamroshan.github.io/#packages" data-menu-close>All packages</a>
     <a href="{home}" data-menu-close>Home</a>
     <a href="{docs}" data-menu-close>Documentation</a>
     <a href="https://github.com/ardavanshamroshan/filament-file-explorer" data-menu-close>GitHub</a>
@@ -452,7 +453,7 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css"
+    css_href = f"{prefix}assets/site.min.css?v=paths"
     js_href = f"{prefix}assets/site.min.js"
     icon = f"{prefix}images/logo.png"
     fonts = "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=Roboto+Mono:wght@400;500&display=swap"
@@ -495,8 +496,8 @@ def build_index():
           <img src="images/logo.png" alt="" width="16" height="16" style="width:1rem;height:1rem;border-radius:.25rem">
           Filament v4 · v5 · Spatie Media Library
         </div>
-        <h1>Finder-style files for your Filament panel</h1>
-        <p class="lead">Sidebar tree, MIME icons, drag-and-drop upload, clipboard, Get Info, and a files table — scoped per record with a clean authorizer contract.</p>
+        <h1>Filament File Explorer</h1>
+        <p class="lead">Browse, upload and organize files for each record in your Filament panel. Switch between a folder tree and a searchable table.</p>
         <div class="hero-actions cta-row">
           {honey_btn("guide/#installation", "Get started", rocket=True)}
           {ghost_btn("https://github.com/ardavanshamroshan/filament-file-explorer", "View on GitHub")}
@@ -509,17 +510,24 @@ def build_index():
         </div>
       </div>
       <div class="hero-art">
-        <img src="{COVER_URL}" alt="Filament File Explorer cover" width="1536" height="1024" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+        <img src="images/cover.png" alt="Filament File Explorer cover" width="1536" height="1024" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
       </div>
     </div>
   </section>
+
+  <nav class="wrap library-path" aria-label="Start here">
+    <a href="guide/#installation"><small>01 · Install</small>Set up the plugin ↗</a>
+    <a href="guide/#explorer"><small>02 · Explore</small>Browse a record ↗</a>
+    <a href="guide/#form-picker"><small>03 · Integrate</small>Add a form picker ↗</a>
+    <a href="guide/#authorization"><small>04 · Configure</small>Set permissions ↗</a>
+  </nav>
 
   <section class="section" id="features">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>Built for real admin workflows</h2>
-          <p>Desktop file manager muscle — Livewire panel manners.</p>
+          <h2>Explore the plugin</h2>
+          <p>Choose how to work with files in a record.</p>
         </div>
         {plain_btn("guide/#explorer", "Explorer guide")}
       </div>
