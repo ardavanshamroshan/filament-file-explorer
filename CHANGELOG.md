@@ -6,6 +6,21 @@ Version numbering reflects the in-app file explorer evolution in erp.cbiha
 before this standalone package (Finder UI, drag selection, ACL, list/explorer
 split, and full filemanager merge — five feature cycles).
 
+## 0.5.3 - Unreleased
+
+### Added
+
+- Hebrew (`he`) translations for all 102 messages, contributed by [@zvizvi](https://github.com/zvizvi) in [#1](https://github.com/ardavanshamroshan/filament-file-explorer/pull/1).
+
+### Fixed
+
+- The file browser now uses the translated search message without adding an extra number. This fixes labels such as “0 No results” and “2 2 results” ([#2](https://github.com/ardavanshamroshan/filament-file-explorer/pull/2)).
+
+### Changed
+
+- Expanded the installation guide and added a walkthrough for connecting an explorer to a record.
+- Added a Livewire regression test for zero, one and multiple search results and a Composer audit to CI.
+
 ## 0.5.2 - 2026-08-15
 
 ### Changed
