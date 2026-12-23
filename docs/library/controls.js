@@ -210,11 +210,17 @@ export function connect({switchTheme,searchDocs}={}) {
     const title=get('#archive-title')
     if(!title)return
     title.dataset.original ||= title.textContent
-    all('.topics li').forEach(el=>el.hidden=id!=='all' && id!==el.dataset.group)
+    all('.topic-group').forEach(group=>{
+      group.hidden=id!=='all' && id!==group.id
+      group.querySelector('.section-label').hidden=id!=='all'
+    })
     all('.filters button').forEach(b=>{
       const active=b.dataset.filter===id
       b.setAttribute('aria-pressed',String(active))
-      if(active)title.textContent=id==='all'?title.dataset.original:b.textContent
+      if(active){
+        title.textContent=id==='all'?title.dataset.original:b.querySelector('.filter-label').textContent
+        title.nextElementSibling.textContent=b.querySelector('.item-count').textContent
+      }
     })
     setSections(get('.frame > .path-trail ol'),id==='all'?[]:[{label:title.textContent}])
     const extra=get('.featured')
@@ -222,13 +228,14 @@ export function connect({switchTheme,searchDocs}={}) {
   }
   function followHash(){
     if(!get('.frame > .path-trail'))return syncHeading()
-    const row=document.getElementById(location.hash.slice(1))?.closest('li[data-group]')
-    const group=row?.dataset.group
+    const group=document.getElementById(location.hash.slice(1))?.closest('.topic-group')?.id
     filter(group || 'all')
-    if(row)row.scrollIntoView()
+    if(group)get('.filters').scrollIntoView()
     else if(['#overview','#screenshots','#features','#about','#topics'].includes(location.hash)) {
-      const label=get(location.hash+' h2')?.textContent
+      const label=get(location.hash==='#topics'?'#archive-title':location.hash+' h2')?.textContent
       if(label)setSections(get('.frame > .path-trail ol'),[{label}])
+      // Restoring hidden groups moves targets below the catalog.
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
     }
   }
   const directory=searchDocs ? null : directorySearch()
@@ -239,15 +246,16 @@ export function connect({switchTheme,searchDocs}={}) {
     const other=picker.querySelector('[data-alternate]')
     if(other)other.hash=location.hash
   }
+  const openMenu=()=>get('.languages[open],.explore-menu[open]')
   listen(document,'keydown',e=>{
-    const menu=get('.languages[open]')
+    const menu=openMenu()
     if(e.key==='Escape' && menu){
       menu.open=false
       menu.querySelector('summary').focus()
     }
-    if(e.key==='ArrowDown' && e.target.closest('.languages summary')){
+    if(e.key==='ArrowDown' && e.target.closest('.languages summary,.explore-menu summary')){
       e.preventDefault()
-      const picker=e.target.closest('.languages')
+      const picker=e.target.closest('details')
       syncLanguageTarget(picker)
       picker.open=true
       picker.querySelector('a')?.focus()
@@ -257,13 +265,15 @@ export function connect({switchTheme,searchDocs}={}) {
     }
   })
   listen(document,'focusin',e=>{
-    if(!e.target.closest('.languages'))get('.languages[open]')?.removeAttribute('open')
+    const menu=openMenu()
+    if(menu && !menu.contains(e.target))menu.open=false
   })
   listen(document,'click',e=>{
     const t=e.target
     const picker=t.closest('.languages')
     if(picker && t.closest('summary'))syncLanguageTarget(picker)
-    else get('.languages[open]')?.removeAttribute('open')
+    const menu=openMenu()
+    if(menu && (!menu.contains(t) || t.closest('a')))menu.open=false
     if(t.closest('.open-search'))openSearch()
     if(t.closest('.to-top'))window.scrollTo(0,0)
     if(t.closest('.switch-theme')){

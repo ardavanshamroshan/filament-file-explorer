@@ -522,3 +522,92 @@ html body .VPLocalSearchBox .shell .result.selected :is(.titles,.title-icon),
   html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form input{font-size:16px}
   html body :is(dialog.search-dialog,.VPLocalSearchBox .shell,#__search:checked ~ .md-header .md-search__inner) form input::placeholder{font-size:14px;text-overflow:ellipsis}
 }
+
+/* Site navigation and local catalog controls share a compact count badge. */
+html body :is(.journal,.library-links) .item-count{
+  display:inline-grid;place-items:center;flex:none;box-sizing:border-box;
+  min-width:18px;height:18px;padding:0 4px;background:var(--secondary-down);
+  color:var(--text-sub);font:500 11px/1 'IBM Plex Mono',Estedad,monospace;
+  letter-spacing:0;border-radius:2px;font-variant-numeric:tabular-nums
+}
+html body .journal .filters [aria-pressed=true] .item-count{
+  background:color-mix(in srgb,var(--link-color) 11%,var(--page));color:var(--link-color)
+}
+html .journal .filters{flex-wrap:wrap;row-gap:0;overflow:visible}
+html .journal .filters button{display:inline-flex;align-items:center;gap:7px;min-height:40px}
+html .journal .archive-head h2{display:flex;align-items:center;gap:10px}
+html .journal .section-label{min-height:38px;padding-block:10px;letter-spacing:.07em}
+html .journal .topic-group .section-label{border-top:1px solid var(--hairline);border-bottom:0}
+html .journal .topic-group[hidden],html .journal .section-label[hidden]{display:none}
+html .journal .section-dot{background:var(--link-color)}
+html .journal .featured{margin:0;border-bottom:1px solid var(--hairline)}
+html .journal .archive + .featured{border-top:1px solid var(--hairline)}
+html body .journal .feature .category{color:var(--text-sub)}
+html .journal .feature .category::before{background:var(--link-color)}
+html .journal .card-copy{padding:18px var(--pad)}
+html .journal .card-copy h3{font-size:clamp(18px,1.65vw,21px);margin:8px 0 6px;letter-spacing:-.036em}
+html .journal .feature a:is(:hover,:focus-visible){background:var(--wash)}
+html .journal:lang(fa) :is(.section-label,.category){font-family:Estedad,sans-serif;font-size:12px;letter-spacing:0}
+
+html body .explore-menu{position:relative;color:var(--text-sub)}
+html body .explore-menu summary{
+  display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+  white-space:nowrap;min-height:30px;font-weight:500
+}
+html body .explore-menu summary::-webkit-details-marker{display:none}
+html body .explore-menu summary svg{color:var(--key)}
+html body .explore-menu[open] summary svg{transform:rotate(180deg)}
+html body .explore-menu:is([open],:hover) summary{color:var(--text-main)}
+html body .explore-panel{
+  position:absolute;z-index:80;inset-block-start:calc(100% + 6px);inset-inline-start:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(440px,100vw - 32px);
+  max-height:calc(100dvh - 106px);overflow:auto;
+  border:1px solid var(--control-line);background:var(--page);box-shadow:0 10px 24px #0000000e;
+  color:var(--text-main);font-size:14px;line-height:20px;letter-spacing:normal
+}
+html body .explore-panel>div{padding:8px}
+html body .explore-panel>div+div{border-inline-start:1px solid var(--hairline)}
+html body .explore-panel p{
+  display:flex;align-items:center;gap:8px;margin:0;padding:6px 9px;
+  color:var(--text-sub);font:500 10px/18px 'IBM Plex Mono',Estedad,monospace;
+  letter-spacing:.06em;text-transform:uppercase
+}
+html body .explore-panel:lang(fa) p{font:500 12px/18px Estedad,sans-serif;letter-spacing:normal}
+html body :is(.journal .mast,.Layout .VPNavBar) .explore-panel a{
+  display:flex;align-items:center;gap:9px;padding:8px 9px;min-height:36px;color:var(--text-main);line-height:20px
+}
+html body :is(.journal .mast,.Layout .VPNavBar) .explore-panel a:is(:hover,:focus-visible){
+  background:var(--secondary-down);outline-offset:-2px
+}
+html body .explore-panel img{width:17px;height:17px;flex:none}
+@media(max-width:760px){
+  html .journal .filters{column-gap:14px}
+  html .journal .filters button{gap:5px}
+  html .journal .feature a{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;padding:12px var(--pad);gap:14px}
+  html .journal .feature .cover{border:0}
+  html .journal .card-copy{padding:0}
+  html .journal .card-copy h3{font-size:16px;margin:4px 0}
+  html .journal .card-copy p{font-size:13px;line-height:18px}
+  html .journal .feature .read{display:none}
+  html .journal .mast .nav-links{padding-top:2px}
+  html .journal .mast .nav-links>.site-link{display:flex;align-items:center;min-height:30px}
+}
+@media(max-width:480px){
+  html body .explore-panel{grid-template-columns:1fr}
+  html body .explore-panel>div+div{border-inline-start:0;border-top:1px solid var(--hairline)}
+  html body .journal .mast .explore-panel a{min-height:40px}
+  html .journal .filters{column-gap:10px;padding-inline:12px;justify-content:space-between}
+  html .journal .filters button{gap:4px}
+  html body .journal .filters .item-count{min-width:16px;height:16px;font-size:10px;padding-inline:3px}
+}
+
+@media(max-width:480px){
+  html .journal .filters:has(button:nth-child(5)){justify-content:flex-start;column-gap:18px}
+}
+@media(max-width:365px){
+  html .journal .filters{padding-inline:10px;column-gap:7px}
+  html .journal .filters button{gap:3px}
+  html .journal .frame:is([data-project=data],[data-project=filament],[data-project=pydd],[data-project=pydump]) .filters{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;padding-inline:16px
+  }
+}

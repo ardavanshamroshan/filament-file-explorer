@@ -123,14 +123,83 @@ html[dir] .Layout .VPSidebar {
   white-space: nowrap;
 }
 
-/* A plus becomes a minus when its own section opens. */
-.Layout .vp-doc details > summary {
-  display: block;
+/* Native answer disclosures share the reading column and the course accent.
+   Keep the whole row clickable and the contents aligned with adjacent prose. */
+html .Layout .vp-doc details {
+  margin: 12px 0 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+html .Layout .vp-doc h3:has(+ details) { margin-block-end: 2px; }
+html .Layout .vp-doc h3 + details { margin-block-start: 0; }
+html .Layout .vp-doc details > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 0;
   list-style: none;
   cursor: pointer;
+  user-select: none;
+  color: var(--text-sub);
+  font: 500 14px/20px var(--vp-font-family-base);
+  letter-spacing: normal;
 }
 .Layout .vp-doc details > summary::-webkit-details-marker { display: none; }
-.Layout .vp-doc details > summary::before,
+.Layout .vp-doc details > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px 2px;
+  border: solid var(--link-color);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+[dir=rtl] .Layout .vp-doc details:not([open]) > summary::before { transform: rotate(135deg); }
+.Layout .vp-doc details[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+.Layout .vp-doc details > summary::after {
+  content: "";
+  flex: 1;
+  margin-inline-start: 4px;
+  border-block-start: 1px solid var(--hairline);
+}
+html .Layout .vp-doc details[open] > summary { color: var(--text-main); }
+html .Layout .vp-doc details > summary:is(:hover, :focus-visible) { color: var(--link-color); }
+.Layout .vp-doc details > summary:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+html .Layout .vp-doc details p { text-wrap: pretty; }
+html .Layout .vp-doc details > summary + :is(p,ul,ol) { margin-block-start: 4px; }
+html .Layout .vp-doc details > :last-child { margin-block-end: 0; }
+html .Layout .vp-doc details :not(pre) > code {
+  color: var(--text-main);
+  background: var(--secondary-down);
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+[dir=rtl] .Layout .vp-doc details :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html .Layout .vp-doc details div[class*='language-'] {
+  margin-inline: 0;
+  max-width: 100%;
+  background: var(--wash);
+  border-color: var(--hairline);
+}
+html .Layout .vp-doc details pre code { background: transparent; }
+@media (max-width: 680px), (pointer: coarse) {
+  html .Layout .vp-doc details > summary { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .Layout .vp-doc details > summary::before { transition: transform 140ms ease-out; }
+}
+
+/* Sidebar and mobile navigation controls. */
 .Layout #VPSidebarNav .caret > .caret-icon,
 .Layout .VPNavScreenMenuGroup > .button > .button-icon {
   --disclosure-stroke: .58rem;
@@ -148,32 +217,12 @@ html[dir] .Layout .VPSidebar {
   mask: none;
   transform: none;
 }
-.Layout .vp-doc details > summary::before {
-  content: "";
-  margin-inline-end: .5rem;
-  vertical-align: -.16em;
-}
-.Layout .vp-doc details[open] > summary::before,
 .Layout #VPSidebarNav .collapsible:not(.collapsed) > .item > .caret > .caret-icon,
 .Layout .VPNavScreenMenuGroup.open > .button > .button-icon {
   --disclosure-stroke: 0px;
   color: var(--vp-c-brand-1);
 }
-.Layout .vp-doc details > summary:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
-}
-@media (hover: hover) {
-  .Layout .vp-doc details > summary:hover {
-    color: var(--reader-ink);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-  .Layout .vp-doc details > summary:hover::before { color: var(--vp-c-brand-1); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .Layout .vp-doc details > summary::before,
   .Layout #VPSidebarNav .caret > .caret-icon,
   .Layout .VPNavScreenMenuGroup > .button > .button-icon {
     transition: background-size 160ms ease-out, color 160ms ease-out;
@@ -222,7 +271,6 @@ html[dir] .Layout .VPSidebar {
 }
 
 @media (forced-colors: active) {
-  .Layout .vp-doc details > summary::before,
   .Layout #VPSidebarNav .caret > .caret-icon,
   .Layout .VPNavScreenMenuGroup > .button > .button-icon {
     forced-color-adjust: none;
