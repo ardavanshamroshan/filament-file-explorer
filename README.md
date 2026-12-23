@@ -56,7 +56,7 @@ The [model tests](tests/Feature/HasFileExplorerTest.php) and [Livewire tests](te
 - **Ops** — drag-and-drop upload, clipboard (cut / copy / paste), marquee multi-select, zip download
 - **Filament** — plugin assets, `HasFileExplorer` trait, stub generators, files table page, form picker
 - **API** — generic `scopeKey` + `rootFolderId`, `FileExplorerAuthorizer` contract
-- **i18n** — en, fa, ar, de, nl, fr, es, pt, tr, ru, zh_CN, ja, it, hi, id
+- **i18n** — en, fa, ar, de, nl, fr, es, pt, tr, ru, zh_CN, ja, it, hi, id, he
 
 ---
 
@@ -229,7 +229,7 @@ Markdown mirrors (repo): [installation](docs/installation.md) · [explorer](docs
 
 ## Translations
 
-`en` · `fa` · `ar` · `de` · `nl` · `fr` · `es` · `pt` · `tr` · `ru` · `zh_CN` · `ja` · `it` · `hi` · `id`
+`en` · `fa` · `ar` · `de` · `nl` · `fr` · `es` · `pt` · `tr` · `ru` · `zh_CN` · `ja` · `it` · `hi` · `id` · `he`
 
 ```bash
 php artisan vendor:publish --tag=filament-file-explorer-translations
