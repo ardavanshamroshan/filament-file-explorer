@@ -126,6 +126,8 @@ function bootGuideSpa() {
   const root = document.querySelector("[data-docs-spa]");
   if (!root) return;
 
+  const trail = root.querySelector("[data-guide-groups]");
+  const groups = JSON.parse(trail.dataset.guideGroups);
   const panels = [...root.querySelectorAll("[data-doc-panel]")];
   const links = [...document.querySelectorAll("[data-doc-link]")];
   const titleEl = document.querySelector("[data-doc-title]");
@@ -135,7 +137,7 @@ function bootGuideSpa() {
   const defaultId = panels[0]?.getAttribute("data-doc-panel") || "installation";
 
   const show = (id, push) => {
-    const slug = titles[id] ? id : defaultId;
+    const slug = Object.hasOwn(titles, id) ? id : defaultId;
     panels.forEach((p) => {
       const on = p.getAttribute("data-doc-panel") === slug;
       p.hidden = !on;
@@ -149,7 +151,11 @@ function bootGuideSpa() {
       const strip = activeLink.parentElement;
       strip.scrollLeft = activeLink.offsetLeft - strip.offsetLeft - 8;
     }
-    root.querySelector("[data-current]").textContent = titles[slug];
+    const [label, group] = groups[slug];
+    const section = trail.querySelector("li:nth-last-child(2) a");
+    section.href = "../#" + group;
+    section.firstElementChild.textContent = label;
+    trail.querySelector("[aria-current] bdi").textContent = titles[slug];
     const outline = root.querySelector("[data-outline]");
     outline.replaceChildren();
     for (const section of root.querySelectorAll(".doc-panel.is-active h2")) {

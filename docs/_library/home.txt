@@ -1,4 +1,5 @@
 <div class="wrap frame" data-project="filament">
+    <nav class="path-trail" dir="ltr" aria-label="Breadcrumb"><ol><li><a href="/" target="_self"><bdi>Developer library</bdi></a></li><li><a href="/#packages" target="_self"><bdi>Packages</bdi></a></li><li aria-current="page"><bdi>Filament File Explorer</bdi></li></ol></nav>
     <section class="intro">
       <div class="intro-copy">
         <h1>Filament File Explorer<span>.</span></h1>

@@ -384,8 +384,8 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css?v=compact"
-    js_href = f"{prefix}assets/site.min.js?v=compact"
+    css_href = f"{prefix}assets/site.min.css?v=paths"
+    js_href = f"{prefix}assets/site.min.js?v=paths"
     icon = f"{prefix}library/marks/filament-32.png"
     html = f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -554,7 +554,7 @@ def build_guide_spa():
       </nav>
     </aside>
     <article class="docs-main">
-      <nav class="library-crumb"><ol><li><a href="/">Developer library</a></li><li><a href="../">Filament File Explorer</a></li><li aria-current="page" data-current>Overview</li></ol></nav>
+      <div data-guide-groups='{partial("guideGroups")}'>{partial("guideTrail")}</div>
       <div class="vp-doc">
         <h1 data-doc-title>Overview</h1>
         <p data-doc-lead>{GUIDE_LEADS["overview"]}</p>

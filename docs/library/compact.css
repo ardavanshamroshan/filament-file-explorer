@@ -306,3 +306,47 @@ body .md-typeset :is(h1,h2,h3,h4)[id]{scroll-margin-top:calc(var(--reader-top) +
  body .md-content>.md-content__inner.md-typeset{padding-block-start:24px}
  body .section .wrap{width:calc(100% - 32px)}
 }
+
+/* Full paths wrap at step boundaries, including mixed-direction titles. */
+html body nav.path-trail {
+  color:var(--text-sub); font:inherit; font-size:12px; line-height:1.55;
+  text-align:start; letter-spacing:normal; margin:0 0 12px; padding:0;
+}
+html body .journal .frame > nav.path-trail {
+  padding:5px var(--gutter); margin:0; border-bottom:1px solid var(--hairline);
+}
+html body nav.path-trail[aria-label] ol {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px;
+  list-style:none; margin:0; padding:0; line-height:inherit;
+}
+html body nav.path-trail[aria-label] ol > li {
+  font-size:inherit;
+  list-style:none; display:flex; gap:10px; align-items:baseline;
+  margin:0; padding:0; min-width:0; max-width:100%; line-height:inherit;
+}
+html body .md-typeset nav.path-trail[aria-label] :is(ol,ol > li) {margin-inline:0}
+html body nav.path-trail li + li::before {
+  content:""; width:5px; height:5px; flex:none; align-self:flex-start;
+  border-block-start:1px solid; border-inline-end:1px solid;
+  color:var(--text-sub); opacity:.72; transform:rotate(45deg); margin-top:10px;
+}
+html body nav.path-trail[dir=rtl] li + li::before {transform:rotate(-45deg)}
+html body nav.path-trail :is(a,li[aria-current] > bdi) {
+  display:block; color:inherit; padding-block:3px; text-decoration:none;
+  font-size:inherit; font-weight:400; overflow-wrap:anywhere; min-width:0;
+}
+html body nav.path-trail li[aria-current] {color:var(--text-main)}
+html body nav.path-trail a:is(:hover,:focus-visible) {
+  color:var(--link-color); text-decoration:underline; text-underline-offset:3px;
+}
+html body nav.path-trail a:focus-visible {outline:2px solid currentColor; outline-offset:2px}
+html body nav.path-trail li:first-child > :is(a,bdi)::before {
+  content:""; display:inline-block; width:13px; height:13px; margin-inline-end:6px; vertical-align:-2px;
+  background:currentColor; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M1 7 8 1l7 6M3 5.5V14h3.5V9.5h3V14H13V5.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.Layout .missing-page {max-width:760px; margin:4rem auto; padding:1rem}
+.Layout .missing-page h1 {font-size:30px; margin:1em 0}
+.Layout .missing-page a {color:var(--link-color)}
+@media (max-width:639px) {
+  html .Layout .vp-doc .vp-code-group > .tabs {margin-inline:0; padding-inline:12px}
+}

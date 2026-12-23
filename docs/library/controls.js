@@ -1,3 +1,50 @@
+// The server renders the page path. A fragment can add one or more heading levels.
+function setSections(list, sections) {
+  if(!list)return
+  const page=list.querySelector('[data-index]') || list.lastElementChild
+  if(!page.dataset.index)page.dataset.index=page.textContent
+  while(page.nextElementSibling)page.nextElementSibling.remove()
+  const path=[{label:page.dataset.index,url:location.pathname+location.search},...sections]
+  path.forEach(({label,url},i)=>{
+    const step=i?document.createElement('li'):page
+    const name=document.createElement('bdi')
+    name.textContent=label
+    if(i===path.length-1) {
+      step.setAttribute('aria-current','page')
+      step.replaceChildren(name)
+    } else {
+      const a=document.createElement('a')
+      a.href=url
+      a.target='_self'
+      a.append(name)
+      step.removeAttribute('aria-current')
+      step.replaceChildren(a)
+    }
+    if(i)list.append(step)
+  })
+}
+
+export function syncHeading() {
+  const list=document.querySelector('.VPDoc .path-trail ol,.md-content .path-trail ol')
+  if(!list)return
+  let id
+  try {id=decodeURIComponent(location.hash.slice(1))} catch {id=''}
+  const target=document.getElementById(id)
+  const levels=[]
+  if(target?.matches('h2,h3,h4,h5,h6')){
+    for(const heading of document.querySelectorAll(':is(.vp-doc,.md-content) :is(h2,h3,h4,h5,h6)[id]')){
+      const level=Number(heading.tagName.slice(1))
+      const copy=heading.cloneNode(true)
+      copy.querySelectorAll('.header-anchor,.headerlink,.VPBadge,button,[aria-hidden]').forEach(el=>el.remove())
+      const label=copy.textContent.replace(/[\u200b¶]/g,'').trim()
+      levels.length=level
+      if(label)levels[level]={label,url:'#'+encodeURIComponent(heading.id)}
+      if(heading===target)break
+    }
+  }
+  setSections(list,levels.filter(Boolean))
+}
+
 export function connect({switchTheme,searchDocs}={}) {
   const root=document.documentElement
   const get=sel=>document.querySelector(sel)
@@ -14,14 +61,20 @@ export function connect({switchTheme,searchDocs}={}) {
       b.setAttribute('aria-pressed',String(active))
       if(active)title.textContent=id==='all'?title.dataset.original:b.textContent
     })
+    setSections(get('.frame > .path-trail ol'),id==='all'?[]:[{label:title.textContent}])
     const extra=get('.featured')
     if(extra)extra.hidden=id!=='all'
   }
   function followHash(){
+    if(!get('.frame > .path-trail'))return syncHeading()
     const row=document.getElementById(location.hash.slice(1))?.closest('li[data-group]')
     const group=row?.dataset.group
     filter(group || 'all')
     if(row)row.scrollIntoView()
+    else if(['#overview','#screenshots','#features','#about','#topics'].includes(location.hash)) {
+      const label=get(location.hash+' h2')?.textContent
+      if(label)setSections(get('.frame > .path-trail ol'),[{label}])
+    }
   }
   const box=document.createElement('dialog')
   box.className='journal search-dialog'
@@ -70,8 +123,14 @@ export function connect({switchTheme,searchDocs}={}) {
       try{localStorage.setItem('vitepress-theme-appearance',mode)}catch{}
     }
     const b=t.closest('[data-filter]')
-    if(b)filter(b.dataset.filter)
-    if(t.closest('a[href*="#"]'))filter('all')
+    if(b) {
+      const group=b.dataset.filter
+      filter(group)
+      const hash=group==='all'?'':'#'+group
+      if(location.hash!==hash)history.pushState(history.state,'',location.pathname+location.search+hash)
+    }
+    const link=t.closest('a[href*="#"]')
+    if(link && link.pathname===location.pathname && link.hash===location.hash)followHash()
   })
   listen(window,'hashchange',followHash)
   if(location.hash)followHash()
