@@ -1,0 +1,17 @@
+--- a/composer.json
++++ b/composer.json
+@@ -17,3 +17,3 @@
+         "league/csv": "^9.27",
+-        "openspout/openspout": "^4.23"
++        "openspout/openspout": "^5.16.1"
+     },
+--- a/src/Exports/Exporter.php
++++ b/src/Exports/Exporter.php
+@@ -274,4 +274,6 @@
+     public function makeXlsxRow(array $values, ?Style $style = null): Row
+     {
+-        return Row::fromValues($values, $style);
++        return $style === null
++            ? Row::fromValues($values)
++            : Row::fromValuesWithStyle($values, $style);
+     }

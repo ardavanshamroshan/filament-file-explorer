@@ -23,5 +23,17 @@ jobs:
           extensions: intl, mbstring, pdo_sqlite, zip, gd, exif
           tools: composer:v2
           coverage: none
+      # Remove this step once Filament ships OpenSpout 5 support (filamentphp/filament#21526).
+      # A non-canonical path repository lets newer compatible releases take precedence.
+      - name: Allow patched OpenSpout in the CI checkout
+        run: |
+          composer create-project --no-interaction --prefer-dist --no-install --no-plugins --no-scripts \
+            filament/actions .ci-actions 5.12.7
+          git apply --directory=.ci-actions .github/filament-actions-openspout5.patch
+          composer config --json repositories.ci-actions '{
+            "type": "path", "url": ".ci-actions", "canonical": false,
+            "options": {"versions": {"filament/actions": "5.12.7"}, "symlink": false}
+          }'
       - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer audit --locked
       - run: vendor/bin/pest
