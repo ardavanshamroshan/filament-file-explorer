@@ -276,7 +276,7 @@
 
                 <div id="filemanager-area" class="fe-browser relative overflow-x-hidden dark:bg-zinc-800/50" x-bind:class="dropingFile ? 'fe-browser--drop' : ''">
                     @if($search)
-                        <div class="border-b border-zinc-200 bg-zinc-100/80 px-4 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 sm:px-5">{{ (count($searchedFiles) + count($folders)) }} {{ trans_choice('filament-file-explorer::file-explorer.search_results', count($searchedFiles) + count($folders)) }}</div>
+                        <div class="border-b border-zinc-200 bg-zinc-100/80 px-4 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 sm:px-5">{{ trans_choice('filament-file-explorer::file-explorer.search_results', count($searchedFiles) + count($folders)) }}</div>
                     @endif
 
                     <div

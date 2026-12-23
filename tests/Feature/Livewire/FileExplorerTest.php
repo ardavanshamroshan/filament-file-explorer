@@ -42,6 +42,24 @@ class FileExplorerTest extends TestCase
         $this->assertSame(1, Folder::query()->where('parent_id', $root->id)->count());
     }
 
+    public function test_search_uses_the_translated_result_count_without_a_numeric_prefix(): void
+    {
+        app()->setLocale('en');
+        $root = Folder::query()->create(['name' => 'Root', 'slug' => 'root']);
+        foreach (['Docs', 'Drafts'] as $name) {
+            Folder::query()->create(['name' => $name, 'slug' => strtolower($name), 'parent_id' => $root->id]);
+        }
+
+        $explorer = Livewire::test(FileExplorer::class, [
+            'scopeKey'     => 'test',
+            'rootFolderId' => $root->id,
+        ]);
+
+        $explorer->set('search', 'missing')->assertSeeText('No results')->assertDontSeeText('0 No results');
+        $explorer->set('search', 'Docs')->assertSeeText('1 result')->assertDontSeeText('1 1 result');
+        $explorer->set('search', 'D')->assertSeeText('2 results')->assertDontSeeText('2 2 results');
+    }
+
     public function test_it_resolves_descendant_folder_ids(): void
     {
         $root = Folder::query()->create(['name' => 'Root', 'slug' => 'root']);
