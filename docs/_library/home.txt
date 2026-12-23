@@ -1,6 +1,25 @@
-<div class="wrap frame">
-    <section class="intro"><div><h1>Filament File Explorer<span>.</span></h1><p>Browse folders, upload files and attach media to records in Filament v4 and v5 with Spatie Media Library.</p></div><a class="browse" target="_self" href="guide/#installation">Install the plugin <span aria-hidden="true">→</span></a></section>
-    <nav class="launch" aria-label="Starting points"><a href="guide/#explorer" target="_self"><span>Explorer</span><b>Browse folders</b></a><a href="guide/#form-picker" target="_self"><span>Form picker</span><b>Select media</b></a><a href="guide/#authorization" target="_self"><span>Permissions</span><b>Control access</b></a><a href="#screenshots" target="_self"><span>Screenshots</span><b>Preview the UI</b></a></nav>
+<div class="wrap frame" data-project="filament">
+    <section class="intro">
+      <div class="intro-copy">
+        <h1>Filament File Explorer<span>.</span></h1>
+        <p>Browse folders, upload files and attach media to records in Filament v4 and v5 with Spatie Media Library.</p>
+        <a class="browse" target="_self" href="guide/#installation">Install the plugin <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="plate" aria-hidden="true"><img src="/filament-file-explorer/library/plates.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+    </section>
+    <nav class="launch" aria-label="Starting points"><a href="guide/#explorer" target="_self">
+
+      <span>Explorer</span><b>Browse folders</b>
+    </a><a href="guide/#form-picker" target="_self">
+
+      <span>Form picker</span><b>Select media</b>
+    </a><a href="guide/#authorization" target="_self">
+
+      <span>Permissions</span><b>Control access</b>
+    </a><a href="#screenshots" target="_self">
+
+      <span>Screenshots</span><b>Preview the UI</b>
+    </a></nav>
     <div class="filters" role="group" aria-label="All topics">
       <button type="button" data-filter="all" aria-pressed="true">All topics</button>
       <button type="button" data-filter="start" aria-pressed="false">Setup</button><button type="button" data-filter="components" aria-pressed="false">Components</button><button type="button" data-filter="reference" aria-pressed="false">Reference</button>

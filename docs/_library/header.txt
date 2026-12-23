@@ -1,6 +1,6 @@
 <a class="skip" href="#topics" target="_self">Skip to content</a>
   <header class="mast"><nav class="wrap mast-inner" aria-label="Main navigation">
-    <a class="brand" href="/" target="_self"><img src="/library/docs-mark.svg" width="24" height="24" alt="">Developer library</a>
+    <a class="brand" href="/" target="_self"><img src="/filament-file-explorer/library/marks/filament.svg" width="24" height="24" alt="">Developer library</a>
     <div class="nav-links"><a href="/#learning" target="_self">Courses</a><a href="/#packages" target="_self">Packages</a><a href="/#docs" target="_self">Guides</a></div>
     <div class="nav-actions">
       <button class="open-search" type="button" aria-label="Search" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span><span class="search-text">Search</span></button>

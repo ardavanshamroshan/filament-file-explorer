@@ -384,9 +384,9 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css?v=journal"
-    js_href = f"{prefix}assets/site.min.js?v=journal"
-    icon = f"{prefix}images/logo.png"
+    css_href = f"{prefix}assets/site.min.css?v=compact"
+    js_href = f"{prefix}assets/site.min.js?v=compact"
+    icon = f"{prefix}library/marks/filament-32.png"
     html = f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -398,10 +398,13 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="https://ardavanshamroshan.github.io/filament-file-explorer/{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{icon}" type="image/png">
+<link rel="icon" href="{icon}" type="image/png" sizes="32x32">
+<link rel="icon" href="{prefix}library/marks/filament.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{prefix}library/marks/filament-180.png">
 {partial("guide" if prefix else "head")}
 {'<link rel="stylesheet" href="../library/reader-theme.css">' if prefix else ''}
 <link rel="stylesheet" href="{css_href}">
+<link rel="stylesheet" href="{prefix}library/compact.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="{js_href}"></script>
 </head>
