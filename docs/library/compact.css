@@ -1,22 +1,34 @@
-/* Shared scale and palette. Framework adapters below keep the same rhythm in each reader. */
+/* Each book has a light and dark accent. Keep action fills neutral in every book. */
 :root {
-  --page:#fff; --text-main:#202124; --text-sub:#565b62; --hairline:#e4e5e7; --wash:#f6f7f8;
-  --action:#bd3724; --on-action:white; --link-color:#b92f1a;
+  color-scheme:light;
+  --page:#fdfdfc; --text-main:#21201c; --text-sub:#63635e; --hairline:#e9e8e6; --wash:#f9f9f8;
+  --action:#21201c; --on-action:#fdfdfc; --action-hover:#63635e; --action-down:#21201c;
+  --control-line:#dad9d6; --key:#8d8d86; --secondary-down:#f1f0ef;
   --gutter:clamp(16px,2.1vw,28px); --nav-size:50px; --tab-size:36px;
   --reader-top:calc(var(--nav-size) + var(--tab-size));
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M6.66666 10.6663L9.33333 7.99967L6.66666 5.33301' stroke='black' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  --arrow-scale:1; --push:2px;
 }
-html.dark,body[data-md-color-scheme=slate]:not(:has(.journal .intro)){
-  --page:#141517; --text-main:#f0f1f3; --text-sub:#b5bac2; --hairline:#303338; --wash:#202327;
-  --action:#ff8069; --on-action:#221510; --link-color:#ff8c76
+:root[dir=rtl],.journal[dir=rtl] { --arrow-scale:-1; --push:-2px }
+html.dark,html:has(body[data-md-color-scheme=slate]):not(:has(.journal .intro)){
+  color-scheme:dark;
+  --page:#111110; --text-main:#eeeeec; --text-sub:#b5b3ad; --hairline:#2a2a28; --wash:#191918;
+  --action:#eeeeec; --on-action:#111110; --action-hover:#fff; --action-down:#b5b3ad;
+  --control-line:#2a2a28; --key:#8d8d86; --secondary-down:#222221;
 }
-body.plugin-reader,body.plugin-home{
-  --action:#f0b660;--on-action:#322109;--link-color:#96540a;--hairline:#e8e1d6;--page:#fffdf9;--wash:#fff4e3
-}
-.dark body:is(.plugin-home,.plugin-reader){
-  --action:#efb25e;--link-color:#f6be73;--hairline:#39342f;--wash:#2b2723;--page:#181715
-}
-body[data-md-color-scheme]{--action:#265f94;--link-color:#215d93}
-.dark body[data-md-color-scheme],body[data-md-color-scheme=slate]:not(:has(.journal .intro)){--action:#89c6ff;--link-color:#94ceff;--on-action:#152335}
+:root,[data-tone=library]{--link-color:light-dark(#c73320,#ff735c)}
+:root:has([data-project=data]),[data-tone=data]{--link-color:light-dark(#087445,#54d595)}
+:root:has([data-project=systems]),[data-tone=systems]{--link-color:light-dark(#7041bc,#b69aff)}
+:root:has([data-project=patterns]),[data-tone=patterns]{--link-color:light-dark(#b22c69,#fa8bbb)}
+:root:has([data-project=ai]),[data-tone=ai]{--link-color:light-dark(#155ec9,#73acff)}
+:root:has([data-project=filament]),[data-tone=filament]{--link-color:light-dark(#935106,#ffb751)}
+:root:has([data-project=pydd]),[data-tone=pydd]{--link-color:light-dark(#006b78,#5ed2e3)}
+:root:has([data-project=pydump]),[data-tone=pydump]{--link-color:light-dark(#884e00,#f0d45a)}
+
+html body .journal [data-tone]{--accent:var(--link-color)}
+html body .journal .intro h1 span,html body .journal .launch [data-tone] span,html body .journal .feature .category,
+html body .journal .topics a:hover .group-name,html body .Layout .reader-track:hover{color:var(--link-color)}
+html body :is(.journal,.vp-doc,.md-typeset) ::selection{background:color-mix(in srgb,var(--link-color) 20%,var(--page));color:var(--text-main)}
 html body:has(div.journal),html.dark body:has(div.journal){background:var(--page)}
 html body .journal,html.dark body .journal{
   --ink:var(--text-main);--muted:var(--text-sub);--paper:var(--page);
@@ -30,26 +42,12 @@ html body .journal .brand img,html.dark body .journal .brand img{width:21px;heig
 html .journal :is(.nav-actions,.nav-links){font-size:13px;font-weight:500;gap:18px}
 html .journal .open-search{font-size:13px}
 html .journal .lens{height:12px;width:12px}
-html .journal .language{padding-inline-start:15px}
+
 html .journal .frame{border-color:var(--hairline)}
-/* All primary links share the same height, text, padding and corner treatment. */
-html body .journal :is(a.study,.intro a.browse),html body .Layout a.reader-study-link,html body .md-header .md-source{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  width:fit-content;min-width:0;height:30px;padding:0 12px;border:0;border-radius:3px;
-  font:500 13px/1 'Timeless Sans',Estedad,sans-serif;letter-spacing:0;
-  background:var(--action);color:var(--on-action);text-decoration:none;
-  transition:filter .15s ease
-}
-html body .journal :is(a.study,.intro a.browse):hover,html body .Layout a.reader-study-link:hover{filter:brightness(.91)}
-html body .journal .intro a.browse span{color:inherit}
-html body .Layout .reader-study-link::after{width:5px;height:5px}
-html body .md-header .md-source:hover{color:var(--on-action);filter:brightness(.91)}
-html .Layout .qa-controls{padding:10px 12px;margin:14px 0 18px;border-radius:3px}
+html .Layout .qa-controls{padding:10px 12px;margin:14px 0 18px;border-radius:0}
 html .Layout .vp-doc .qa-controls__legend li{font-size:13px;line-height:20px}
-html .Layout :is(.qa-controls,.cx-sizes) button{padding:0 10px;min-height:28px;font-size:12px;border-radius:3px;line-height:18px}
-html .Layout :is(.qa-controls,.cx-sizes) button:is(.active,:hover){background:var(--action);color:var(--on-action)}
-html .Layout .vp-doc .VPBadge{border-radius:3px}
-html .Layout .vp-doc .path-choices{border-radius:3px;padding:12px 14px;font-size:14px}
+html .Layout .vp-doc .VPBadge{border-radius:0}
+html .Layout .vp-doc .path-choices{border-radius:0;padding:12px 14px;font-size:14px}
 html .journal .intro{
   display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,274px);
   align-items:center;gap:var(--pad);padding:0;padding-inline-start:var(--pad)
@@ -90,11 +88,11 @@ html .journal .launch a{
 }
 html .journal .launch a:has(img){grid-template-columns:24px minmax(0,1fr) 12px;column-gap:12px}
 .journal .launch img{grid-row:1/3;align-self:center}
-html .journal .launch a::after{content:'↗';grid-area:1/-2/3/-1;align-self:center;font-size:13px;color:var(--text-sub)}
+
 html .journal .launch span{font-size:12px;line-height:16px;color:var(--link-color);font-weight:500}
 html .journal .launch b{font-size:14px;font-weight:500;line-height:18px;color:var(--ink)}
 html body .journal :is(.launch,.topics,.results) a:is(:hover,:focus-visible){background:var(--wash);color:var(--ink)}
-html .journal .launch a:hover::after{color:var(--accent)}
+
 html .journal .filters{gap:24px;padding-top:4px}
 html .journal .filters button{padding:9px 0;font-size:13px;font-weight:500;line-height:18px}
 html .journal .filters button[aria-pressed=true]{border-bottom-color:var(--link-color)}
@@ -105,16 +103,16 @@ html .journal :is(.sequence,.group-name,.archive-head>span,.section-label,.categ
 html .journal .topics a{padding:13px var(--pad);grid-template-columns:24px minmax(0,1fr) minmax(105px,17%) 14px;gap:14px}
 html .journal .topic-copy h3{font-size:16px;font-weight:520;line-height:21px;letter-spacing:-.016em}
 html .journal :is(.topic-copy,.card-copy,.author) p{font-size:13.5px;line-height:20px;margin-top:3px;max-width:82ch}
-html .journal .row-arrow{font-size:15px}
+
 html .journal .topics .topic-copy code{
   width:fit-content;max-width:100%;margin-top:7px;line-height:17px;font-size:12px;
   background:var(--wash);border:1px solid var(--hairline);color:var(--text-main);
-  border-radius:3px;padding:3px 8px;direction:ltr;text-align:left;overflow-wrap:anywhere
+  border-radius:0;padding:3px 8px;direction:ltr;text-align:left;overflow-wrap:anywhere
 }
 html .journal .featured{margin-block:20px}
 html .journal .card-copy{padding:15px 20px}
 html .journal .card-copy h3{font-size:18px;line-height:1.2;margin:7px 0 2px;letter-spacing:-.025em}
-html .journal .read{padding-top:10px;font-size:12px}
+html .journal .read{padding-top:10px}
 html .journal .author{padding-block:20px}
 html .journal .foot{font-size:12px;padding-block:16px}
 html .journal:lang(fa) :is(.brand,.intro h1,.archive-head h2,.topic-copy h3,.card-copy h3){letter-spacing:normal;line-height:1.5}
@@ -131,7 +129,7 @@ html .journal:lang(fa) :is(.brand,.intro h1,.archive-head h2,.topic-copy h3,.car
  html .journal .wrap{width:100%;border-inline:0}
  html .journal .mast-inner{flex-wrap:wrap;gap:0 8px;padding:8px 16px}
  html .journal .mast-inner .nav-links{order:3;flex:0 0 100%;padding:5px 0 0;gap:20px}
- html .journal .search-text{display:none}
+
  html .journal .intro{grid-template-columns:minmax(0,1fr) 195px}
  html .journal .intro-copy{padding-block:17px}
  html .journal .intro h1{font-size:29px}
@@ -154,11 +152,9 @@ html .journal:lang(fa) :is(.brand,.intro h1,.archive-head h2,.topic-copy h3,.car
  html .journal .intro p{grid-column:1;font-size:13px;line-height:18px;margin:0}
  html .journal .intro .browse{grid-area:3/1;justify-self:start}
  html .journal .intro .plate{grid-area:2/2/4/3;width:100%;aspect-ratio:3/2;align-self:center;border:1px solid var(--hairline)}
- html body .journal .intro a.browse{max-width:100%;white-space:normal;height:auto;min-height:30px;line-height:16px;padding:6px 10px}
  html .journal .brand{font-size:15px;gap:6px}
  html .journal .brand img{width:19px;height:19px}
  html .journal .nav-actions{gap:8px}
- html body .journal a.study{padding-inline:9px;font-size:12px}
  html .journal .language{padding-inline-start:0;border:0;font-size:12px}
  html .journal .launch a,html .journal .launch a:has(img){padding-inline:14px;grid-template-columns:minmax(0,1fr) 10px;column-gap:4px}
  .journal .launch img{display:none}
@@ -171,13 +167,12 @@ html .journal:lang(fa) :is(.brand,.intro h1,.archive-head h2,.topic-copy h3,.car
  html .journal .launch a{padding-inline:10px}
  html .journal .nav-actions{gap:6px}
  html .journal .filters{gap:13px}
- html .journal .launch a::after{display:none}
 }
 
 /* Read comfortably at normal browser zoom. */
 html:root {
  --vp-nav-height:var(--nav-size);--reader-bar-height:var(--tab-size);
- --reader-rail:232px;--reader-gutter:22px;--search-height:61px;
+ --reader-rail:232px;--reader-gutter:22px;--search-height:63px;
 }
 html:root,html:root.dark{
  --reader-ink:var(--text-main);--reader-surface:var(--page);--reader-paper:var(--page);
@@ -204,10 +199,10 @@ html .Layout .vp-doc p,html body .md-typeset p{margin-block:12px}
 html .Layout .vp-doc :is(th,td),html body .md-typeset table:not([class]) :is(th,td){padding:7px 12px;font-size:13.5px;line-height:21px}
 html .Layout .vp-doc table,html body .md-typeset .md-typeset__scrollwrap{margin:16px 0}
 html .Layout .vp-doc pre code,html .md-typeset pre code{font-size:13px;line-height:21px}
-html .Layout .vp-doc div[class*='language-']{margin-block:14px;border-radius:3px}
+html .Layout .vp-doc div[class*='language-']{margin-block:14px;border-radius:0}
 html .Layout .VPDocFooter{margin-top:32px}
 html .Layout .VPDocFooter .prev-next{padding-top:16px}
-html .Layout .VPDocFooter .pager-link{padding:10px 14px;border-radius:3px}
+html .Layout .VPDocFooter .pager-link{padding:10px 14px;border-radius:0}
 html .Layout .VPDocFooter .pager-link .title{font-size:13px;line-height:20px}
 html .Layout .VPDocFooter .pager-link .desc{font-size:11px}
 html .Layout .VPDocAside .reader-markdown{margin-bottom:20px}
@@ -217,14 +212,14 @@ html .Layout #VPSidebarNav .level-0>.item{padding-block:4px}
 html .Layout #VPSidebarNav .level-0>.item :is(.link,.text){font-size:13px;line-height:19px}
 html .Layout #VPSidebarNav .items .link .text{font-size:13px;line-height:18px;padding-block:2px}
 html .Layout .VPSidebar #VPSidebarNav{padding:14px var(--reader-gutter) 42px}
-html .Layout .VPNavBarSearch .DocSearch-Button{border-radius:3px}
-html .Layout .VPNavBarSearch .DocSearch-Button-Placeholder{font-size:13px}
+html .Layout .VPNavBarSearch .DocSearch-Button{border-radius:0}
+html .Layout .VPNavBarSearch .DocSearch-Button-Placeholder{font-size:14px;letter-spacing:-.01em}
 @media(min-width:960px){
  html[dir] .Layout .VPNavBar .wrapper>.container{padding-inline:var(--reader-gutter);gap:16px}
  html[dir] .Layout .lang-tabs{height:var(--tab-size);padding-inline:var(--reader-gutter)}
  html .Layout .VPNavBar.has-sidebar .VPNavBarSearch{top:var(--reader-top);height:var(--search-height);padding:15px var(--reader-gutter)!important}
  html .Layout .VPNavBar.has-sidebar .VPNavBarSearch::after{inset-inline:var(--reader-gutter)}
- html .Layout .VPNavBar.has-sidebar .DocSearch-Button{height:30px}
+ html .Layout .VPNavBar.has-sidebar .DocSearch-Button{height:32px}
  html[dir] .Layout .VPSidebar{top:calc(var(--reader-top) + var(--search-height))!important}
  html .Layout .VPDoc{padding:calc(var(--tab-size) + 32px) 0 0!important}
  html .Layout .VPDoc>.container>.content,html .Layout .VPDoc.has-aside>.container>.content{padding-inline:36px}
@@ -240,7 +235,6 @@ html .Layout .VPNavBarSearch .DocSearch-Button-Placeholder{font-size:13px}
  html .Layout .VPLocalNav .menu,html .Layout .VPLocalNavOutlineDropdown>button{height:var(--tab-size)}
  html .Layout .VPLocalNavOutlineDropdown>button{align-content:center;line-height:1}
  html .Layout .VPLocalNavOutlineDropdown>button:not(:has(.icon))::after{line-height:1}
- html body .Layout a.reader-study-link{font-size:12px;padding-inline:8px}
  html .Layout .VPLocalNav .reader-doc-controls{gap:10px}
  html .Layout .VPLocalNav .reader-track{font-size:12px}
 }
@@ -265,24 +259,22 @@ body.plugin-reader .guide-tabs,body .package-tabs{height:var(--tab-size);top:var
 body.plugin-reader .docs-main{width:min(calc(100% - 72px),752px);padding:32px 0}
 body.plugin-reader .docs-side,body.plugin-reader .guide-outline{top:var(--reader-top);max-height:calc(100dvh - var(--reader-top));padding:15px 22px}
 body.plugin-reader .docs-side{min-height:calc(100dvh - var(--reader-top))}
-body.plugin-reader .docs-side .open-search{height:30px;margin-bottom:29px;font-size:13px}
+body.plugin-reader .docs-side .open-search{height:32px;margin-bottom:27px;font-size:14px}
 body.plugin-reader .docs-side a,body.plugin-reader .guide-outline button{padding-block:3px;line-height:18px}
 body.plugin-reader .guide-outline{padding-top:32px}
-body.plugin-reader .code-panel,body .section :is(.card,.shot,.cta-band,.code-panel){border-radius:3px;box-shadow:none}
+body.plugin-reader .code-panel,body .section :is(.card,.shot,.cta-band,.code-panel){border-radius:0;box-shadow:none}
 body .section{padding-block:24px}
 body .section .wrap{width:min(calc(100% - 72px),1152px)}
 body .section .section-head h2{font-size:23px}
 body .section .card{padding:15px}
 body .section .card :is(p,li){font-size:14px}
 body .section .card h3{font-size:17px}
-body .section :is(.btn-ghost,.btn-honey,.btn-ghost-wrap,.btn-honey-wrap){height:32px;border-radius:3px;font-size:13px;min-width:auto}
 html.dark body:is(.plugin-home,.plugin-reader) :is(.section,.docs-main) :not(pre)>code{background:#302d28;color:#ffe1b4;border-color:#494137}
 html.dark .plugin-reader .docs-main .code-panel pre{color:#f4efe7}
 html.dark body.plugin-home :is(.section,.card,.author-card,.cta-band,.shot figcaption){background:var(--page);color:var(--text-sub);border-color:var(--hairline)}
 html.dark .plugin-home :is(.section,.card,.author-card,.cta-band) :is(h2,h3,h4){color:var(--text-main)}
 body .md-header__inner{height:calc(var(--nav-size) - 1px);padding-inline:14px}
 body .md-header__button.md-logo img{height:21px;width:21px}
-body .md-header__source .md-source__repository::before{font-size:13px;line-height:30px}
 body .md-content>.md-content__inner.md-typeset{padding-block:32px 48px;max-width:752px}
 body .md-content{padding-inline:36px}
 body .md-nav__link{font-size:13px;line-height:18px}
@@ -294,7 +286,7 @@ body .md-typeset :is(h1,h2,h3,h4)[id]{scroll-margin-top:calc(var(--reader-top) +
  body .md-sidebar{top:var(--reader-top)!important}
  body .md-sidebar--primary{width:var(--reader-rail);padding:76px 22px 24px}
  body [data-md-toggle=search]:not(:checked)~.md-header .md-search{top:calc(var(--reader-top) + 15px);inset-inline-start:22px;width:calc(var(--reader-rail) - 44px);padding:0 0 15px}
- body [data-md-toggle=search]:not(:checked)~.md-header .md-search__form{height:30px;border-radius:3px}
+ body [data-md-toggle=search]:not(:checked)~.md-header .md-search__form{height:32px;border-radius:0}
 }
 @media(max-width:959px){
  body.plugin-reader .docs-main{width:auto;padding:24px clamp(16px,4vw,32px)}
@@ -350,3 +342,85 @@ html body nav.path-trail li:first-child > :is(a,bdi)::before {
 @media (max-width:639px) {
   html .Layout .vp-doc .vp-code-group > .tabs {margin-inline:0; padding-inline:12px}
 }
+
+/* The mast and reader use the small action. The introduction uses the full height. */
+html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action,.author-links a.chip) {
+  display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  gap:8px; width:fit-content; min-width:0; height:32px; padding:0 12px;
+  box-sizing:border-box; border:0; border-radius:0; box-shadow:none;
+  font:500 14px/1 'Timeless Sans',Estedad,sans-serif; letter-spacing:-.01em;
+  background:var(--action); color:var(--on-action); text-decoration:none; white-space:nowrap; user-select:none;
+}
+html body .journal .intro a.browse {height:40px;padding-inline:20px;justify-self:start}
+html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action):hover {
+  background:var(--action-hover);color:var(--on-action);filter:none
+}
+html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action):active {
+  background:var(--action-down)
+}
+html body :is(.plugin-action.secondary,.author-links a.chip,.Layout .qa-controls button,.Layout .cx-sizes button) {
+  background:var(--page); color:var(--text-main); border:1px solid var(--control-line);
+  border-radius:0; font:500 13px/1.35 'Timeless Sans',Estedad,sans-serif; padding:5px 10px;
+  min-height:28px; height:auto; max-width:100%; overflow-wrap:anywhere; white-space:normal;
+}
+html body :is(.plugin-action.secondary,.author-links a.chip,.Layout .qa-controls button,.Layout .cx-sizes button):is(:hover,:focus-visible) {
+  background:var(--wash); color:var(--text-main); border-color:var(--link-color)
+}
+html body :is(.plugin-action.secondary,.author-links a.chip):active{background:var(--secondary-down)}
+html body :is(.Layout .qa-controls,.Layout .cx-sizes) button.active {
+  background:var(--action);color:var(--on-action);border-color:var(--action)
+}
+html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action,.author-links a.chip,.mast .open-search):focus-visible {
+  outline:2px solid var(--link-color);outline-offset:3px
+}
+html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action,.journal .read,.journal .launch a)::after,
+html body .journal .row-arrow {
+  content:""; display:block; flex:none; width:16px; height:16px; padding:0; margin:0;
+  border:0; background:currentColor; mask:var(--arrow) center/contain no-repeat;
+  transform:scaleX(var(--arrow-scale)); transition:transform 100ms cubic-bezier(0,0,.2,1);
+}
+html body .journal :is(.row-arrow,.read::after,.launch a::after){color:var(--text-sub);align-self:center}
+html body .journal .launch a::after{grid-area:1/-2/3/-1;justify-self:center}
+html body .journal .read{font:500 14px/20px 'Timeless Sans',Estedad,sans-serif;gap:4px}
+html body .journal .feature a:hover .read{text-decoration:underline;text-underline-offset:2px}
+html body .journal :is(.launch a:hover::after,.topics a:hover .row-arrow,.feature a:hover .read::after){color:var(--link-color)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html body :is(.journal a.study,.journal .intro a.browse,.Layout a.reader-study-link,.md-header .md-source,.plugin-action,.journal .launch a):hover::after,
+  html body .journal :is(.topics a:hover .row-arrow,.feature a:hover .read::after) {
+    transform:translateX(var(--push)) scaleX(var(--arrow-scale))
+  }
+}
+html body .journal .mast .open-search {
+  width:144px; height:32px; padding:0 10px; gap:8px; border:1px solid var(--control-line);
+  color:var(--text-sub); background:transparent; font:400 14px/20px 'Timeless Sans',Estedad,sans-serif;
+  letter-spacing:-.01em; border-radius:0; text-align:start
+}
+html body .journal .mast .open-search:hover{background:var(--wash);color:var(--text-main)}
+html .journal .mast .open-search svg{flex:none}
+html .journal .mast .open-search kbd{font:400 13px/1 'IBM Plex Mono',monospace;color:var(--key);margin-inline-start:auto;border:none;box-shadow:none;background:none;padding:0}
+html body .journal .mast .open-search kbd span{font:400 16px/1 'Timeless Sans',sans-serif;margin-right:2px}
+html .journal .mast .language {border:0;padding:0}
+html body .journal .mast .nav-links{font-size:14px;letter-spacing:-.01em;gap:24px}
+@media(max-width:900px){
+  html body .journal .mast .open-search{width:32px;justify-content:center;padding:0}
+  html .journal .mast .open-search :is(.search-text,kbd){display:none}
+  html body .journal .mast .nav-links{font-size:13px;gap:16px}
+}
+@media(max-width:580px){
+  html body .journal .intro a.browse{max-width:100%;height:auto;min-height:40px;line-height:18px;padding:8px 12px;white-space:normal}
+  html body .journal a.study{padding-inline:9px}
+}
+@media(max-width:380px){
+  html body .journal .mast .open-search{border:0;width:24px}
+  html body .journal a.study,html body .Layout a.reader-study-link{padding-inline:8px;gap:4px;font-size:13px}
+  html body .journal .intro a.browse{padding-inline:10px}
+}
+@media(max-width:350px){
+  html body .journal .brand{font-size:13px;gap:4px}
+  html body .journal .brand img{width:17px;height:17px}
+  html body .journal .mast-inner{gap:0 4px}
+  html body .journal .nav-actions{gap:4px}
+}
+html body .Layout .vp-doc button.copy, html body .md-typeset .md-clipboard {border-radius:0}
+html body :is(.Layout .vp-doc button.copy,.md-typeset .md-clipboard):focus-visible {outline:2px solid var(--link-color)}
+html body .journal .mast .open-search kbd .ctrl{font-size:13px}

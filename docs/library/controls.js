@@ -49,6 +49,10 @@ export function connect({switchTheme,searchDocs}={}) {
   const root=document.documentElement
   const get=sel=>document.querySelector(sel)
   const all=sel=>Array.from(document.querySelectorAll(sel))
+  if(!/Mac|iPhone|iPad/.test(navigator.platform)){
+    const mod=get('.open-search kbd span')
+    if(mod){mod.textContent='Ctrl';mod.classList.add('ctrl')}
+  }
   const ac=new AbortController()
   const listen=(el,name,fn)=>el.addEventListener(name,fn,{signal:ac.signal})
   function filter(id) {

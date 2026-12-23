@@ -3,8 +3,8 @@
     <a class="brand" href="/" target="_self"><img src="/filament-file-explorer/library/marks/filament.svg" width="24" height="24" alt="">Developer library</a>
     <div class="nav-links"><a href="/#learning" target="_self">Courses</a><a href="/#packages" target="_self">Packages</a><a href="/#docs" target="_self">Guides</a></div>
     <div class="nav-actions">
-      <button class="open-search" type="button" aria-label="Search" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span><span class="search-text">Search</span></button>
+      <button class="open-search" type="button" aria-label="Search" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">Search</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
       <details class="language languages" lang="fa"><summary>فارسی</summary><div dir="rtl"><a href="/system-design/fa/" target="_self">طراحی سیستم</a><a href="/ai-skills/fa/" target="_self">مهارت‌های AI</a><a href="/pydd/fa/" target="_self">pydd</a><a href="/pydump/fa/" target="_self">pydump</a></div></details>
-      <a class="study" href="https://github.com/ardavanshamroshan/filament-file-explorer">GitHub <span aria-hidden="true">→</span></a>
+      <a class="study" href="https://github.com/ardavanshamroshan/filament-file-explorer">GitHub</a>
     </div>
   </nav></header>
