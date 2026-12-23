@@ -622,6 +622,10 @@ html:root {
   --vp-font-family-mono: 'IBM Plex Mono', 'Estedad', monospace;
   --vp-sidebar-width: var(--reader-rail); --vp-layout-max-width: 100vw;
 }
+html:root:lang(en) {
+  --vp-font-family-base: 'Timeless Sans', 'Estedad Arabic', sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', 'Estedad Arabic', monospace;
+}
 html:root:lang(fa) {--vp-font-family-base: 'Estedad', sans-serif}
 html:root:lang(fa) :is(body,.VPFooter,.VPHome,.VPNavBarTitle .title,.site-author,.VPDocAside .outline-title) {font-family: var(--vp-font-family-base)}
 .Layout [lang|=fa] {font-family: 'Estedad', sans-serif}

@@ -66,17 +66,9 @@ html .journal .intro p{font-size:14.5px;line-height:1.48;max-width:570px;margin:
   background-size:6px 6px
 }
 .journal .plate img{
-  position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;
-  width:300%;height:auto;inset-inline-start:var(--col,0%);top:50%;
-  transform:translateY(var(--row,-16.6666667%));clip-path:inset(var(--slice,0 0 66.667% 0))
+  position:absolute;display:block;width:100%;height:auto;max-height:none;top:50%;
+  transform:translateY(-50%)
 }
-.journal [data-project=data]{--col:-100%}
-.journal [data-project=systems]{--col:-200%}
-.journal :is([data-project=patterns],[data-project=ai],[data-project=filament]){--row:-50%;--slice:33.333% 0 33.333% 0}
-.journal [data-project=ai]{--col:-100%}
-.journal [data-project=filament]{--col:-200%}
-.journal :is([data-project=pydd],[data-project=pydump]){--row:-83.333333%;--slice:66.667% 0 0 0}
-.journal [data-project=pydump]{--col:-100%}
 .dark .journal .plate{filter:brightness(.87) saturate(.91)}
 html .journal .launch{
   margin:0;gap:1px;border:0;border-block:1px solid var(--rule);border-radius:0;

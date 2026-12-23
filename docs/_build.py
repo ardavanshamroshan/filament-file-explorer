@@ -7,7 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parent
 GUIDE = ROOT / "guide"
 
-COVER_URL = "https://github.com/ardavanshamroshan/filament-file-explorer/raw/main/docs/images/cover.png"
+COVER_URL = "../images/cover.png"
 
 GH_ICON = '''<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>'''
 
@@ -69,9 +69,17 @@ def code_panel(title: str, code: str, lang: str = "bash") -> str:
 </div>'''
 
 
+def screenshot(src: str, alt: str, gallery: bool = False) -> str:
+    base = src.replace("images/", "images/responsive/").removesuffix(".png")
+    variants = ", ".join(f"{base}-{w}.webp {w}w" for w in (480, 800, 1536))
+    sizes = "(max-width: 760px) 100vw, 48vw" if gallery else "(max-width: 768px) 100vw, 736px"
+    return (f'<img src="{src}" srcset="{variants}" sizes="{sizes}" width="1536" height="1024" '
+            f'alt="{alt}" loading="lazy" decoding="async">')
+
+
 def shot(src: str, caption: str, tag: str) -> str:
     return f'''<figure class="shot">
-  <img src="{src}" alt="{caption}" loading="lazy" decoding="async">
+  {screenshot(src, caption)}
   <figcaption><span>{caption}</span><span class="tag">{tag}</span></figcaption>
 </figure>'''
 
@@ -297,7 +305,7 @@ def author_block(prefix: str) -> str:
       </div>
     </div>
     <div class="author">
-      <img src="{prefix}images/author.png" alt="Ardavan Shamroshan" width="88" height="88" loading="lazy" decoding="async">
+      <img src="{prefix}images/responsive/author.webp" alt="Ardavan Shamroshan" width="88" height="88" loading="lazy" decoding="async">
       <div>
         <h3>Ardavan Shamroshan</h3>
         <p>Laravel · Filament · product-minded admin UX. Finder-style explorer for panels that need real file workflows.</p>
@@ -329,7 +337,7 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css?v=actions"
+    css_href = f"{prefix}assets/site.min.css?v=fast1"
     js_href = f"{prefix}assets/site.min.js?v=actions"
     icon = f"{prefix}library/marks/filament-32.png"
     html = f'''<!DOCTYPE html>
@@ -347,7 +355,6 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 <link rel="icon" href="{prefix}library/marks/filament.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="{prefix}library/marks/filament-180.png">
 {partial("guide" if prefix else "head")}
-{'<link rel="stylesheet" href="../library/reader-theme.css">' if prefix else ''}
 <link rel="stylesheet" href="{css_href}">
 <link rel="stylesheet" href="{prefix}library/compact.css?v=directory">
 <script defer src="{js_href}"></script>
@@ -398,31 +405,31 @@ def build_index():
       </div>
       <div class="bento">
         <figure class="shot shot-lg">
-          <img src="images/ui-explorer-grid.png" loading="lazy" decoding="async" alt="Grid view">
+          {screenshot('images/ui-explorer-grid.png', 'Grid view', True)}
           <figcaption><span>Grid view</span><span class="tag">Finder</span></figcaption>
         </figure>
         <figure class="shot shot-md">
-          <img src="images/ui-explorer-list.png" loading="lazy" decoding="async" alt="List view">
+          {screenshot('images/ui-explorer-list.png', 'List view', True)}
           <figcaption><span>List view</span><span class="tag">Rows</span></figcaption>
         </figure>
         <figure class="shot shot-md">
-          <img src="images/ui-toolbar.png" loading="lazy" decoding="async" alt="Toolbar">
+          {screenshot('images/ui-toolbar.png', 'Toolbar', True)}
           <figcaption><span>Toolbar</span><span class="tag">Chrome</span></figcaption>
         </figure>
         <figure class="shot shot-sm">
-          <img src="images/ui-context-menu.png" loading="lazy" decoding="async" alt="Context menu">
+          {screenshot('images/ui-context-menu.png', 'Context menu', True)}
           <figcaption><span>Menus</span><span class="tag">Actions</span></figcaption>
         </figure>
         <figure class="shot shot-wide">
-          <img src="images/ui-get-info.png" loading="lazy" decoding="async" alt="Get Info">
+          {screenshot('images/ui-get-info.png', 'Get Info', True)}
           <figcaption><span>Get Info</span><span class="tag">Inspector</span></figcaption>
         </figure>
         <figure class="shot shot-md">
-          <img src="images/ui-files-table.png" loading="lazy" decoding="async" alt="Files table">
+          {screenshot('images/ui-files-table.png', 'Files table', True)}
           <figcaption><span>Files table</span><span class="tag">Filament</span></figcaption>
         </figure>
         <figure class="shot shot-md">
-          <img src="images/ui-form-picker.png" loading="lazy" decoding="async" alt="Form picker">
+          {screenshot('images/ui-form-picker.png', 'Form picker', True)}
           <figcaption><span>Form picker</span><span class="tag">Modal</span></figcaption>
         </figure>
       </div>
@@ -477,7 +484,7 @@ def build_guide_spa():
         for slug, label in PAGES
     )
     panels = "\n".join(
-        f'<section class="doc-panel" data-doc-panel="{slug}" hidden>\n{bodies[slug]}\n</section>'
+        f'<section class="doc-panel" data-doc-panel="{slug}"{"" if slug == "overview" else " hidden"}>\n{bodies[slug]}\n</section>'
         for slug, _ in PAGES
     )
 
