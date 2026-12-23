@@ -1,0 +1,17 @@
+.author-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: start;
+}
+.author-credits strong {font-weight: 600}
+.author-credit {display: inline-block}
+.author-credit bdi {font-weight: 500}
+.sidebar-profile .author-credits {display: grid; gap: .25rem; color: var(--reader-muted)}
+.sidebar-profile .author-credits strong {color: var(--reader-ink)}
+.VPFooter .author-credits {justify-content: center}
+.journal .foot {align-items: baseline; flex-wrap: wrap; gap: .75rem 2rem}
+.journal .foot > a {white-space: nowrap}

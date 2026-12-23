@@ -145,10 +145,20 @@ function bootGuideSpa() {
       a.classList.toggle("is-active", a.getAttribute("data-doc-link") === slug);
     });
     const activeLink = document.querySelector(".docs-side a.is-active");
-    if (activeLink && window.matchMedia("(max-width: 850px)").matches) {
+    if (activeLink && window.matchMedia("(max-width: 959px)").matches) {
       const strip = activeLink.parentElement;
       strip.scrollLeft = activeLink.offsetLeft - strip.offsetLeft - 8;
     }
+    root.querySelector("[data-current]").textContent = titles[slug];
+    const outline = root.querySelector("[data-outline]");
+    outline.replaceChildren();
+    for (const section of root.querySelectorAll(".doc-panel.is-active h2")) {
+      const button = document.createElement("button");
+      button.textContent = section.textContent;
+      button.onclick = () => section.scrollIntoView({block: "start"});
+      outline.append(button);
+    }
+    outline.parentElement.hidden = !outline.childElementCount;
     if (titleEl) titleEl.textContent = titles[slug] || slug;
     if (leadEl) leadEl.textContent = leads[slug] || "";
     document.title = `${titles[slug] || "Docs"} — Filament File Explorer`;

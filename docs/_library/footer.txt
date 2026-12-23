@@ -1,1 +1,1 @@
-<footer class="dl dl-foot dl-wrap"><a target="_self" href="/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">Portfolio ↗</a><button class="dl-up">Back to top ↑</button></footer>
+<footer class="wrap foot"><a target="_self" href="/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">Portfolio ↗</a><button class="switch-theme">Switch theme</button><button class="to-top">Back to top ↑</button></footer>

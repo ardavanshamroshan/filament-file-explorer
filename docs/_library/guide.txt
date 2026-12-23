@@ -1,3 +1,3 @@
-<link rel="stylesheet" href="../library/library.css">
+<link rel="stylesheet" href="../library/library.css?v=journal">
 <script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
-<script type="module">import {connect} from '../library/controls.js';connect()</script>
+<script type="module">import {connect} from '../library/controls.js?v=journal';connect()</script>

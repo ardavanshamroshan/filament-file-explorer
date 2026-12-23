@@ -384,11 +384,11 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css?v=filament3"
-    js_href = f"{prefix}assets/site.min.js"
+    css_href = f"{prefix}assets/site.min.css?v=journal"
+    js_href = f"{prefix}assets/site.min.js?v=journal"
     icon = f"{prefix}images/logo.png"
     html = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -400,15 +400,18 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{icon}" type="image/png">
 {partial("guide" if prefix else "head")}
+{'<link rel="stylesheet" href="../library/reader-theme.css">' if prefix else ''}
 <link rel="stylesheet" href="{css_href}">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="{js_href}"></script>
 </head>
-<body class="dl-static">
+<body class="{'Layout plugin-reader' if prefix else 'plugin-home'}">
+<div class="journal">
 {partial("header")}
+</div>
 {body}
 {author_block(prefix) if not prefix else ""}
-{partial("footer")}
+<div class="journal">{partial("footer")}</div>
 </body>
 </html>'''
     return minify_html(html)
@@ -417,7 +420,7 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 def build_index():
     body = f'''
 <main>
-  {partial("home")}
+  <div class="journal">{partial("home")}</div>
   <section class="section" id="features">
     <div class="wrap">
       <div class="section-head">
@@ -533,26 +536,10 @@ def build_guide_spa():
 
     body = f'''
 <main>
-  <section class="docs-hero">
-    <div class="wrap docs-hero-grid">
-      <div>
-        <div class="eyebrow">
-          <img src="../images/logo.png" alt="" width="16" height="16" style="width:1rem;height:1rem;border-radius:.25rem">
-          <a href="../">Filament File Explorer</a>
-        </div>
-        <h1 data-doc-title>Overview</h1>
-        <p class="lead" data-doc-lead>{GUIDE_LEADS["overview"]}</p>
-        <div class="hero-actions cta-row">
-          {ghost_btn("https://github.com/ardavanshamroshan/filament-file-explorer", "GitHub")}
-        </div>
-      </div>
-      <div class="hero-art">
-        <img src="{COVER_URL}" alt="Filament File Explorer cover" width="1536" height="1024" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-      </div>
-    </div>
-  </section>
-  <div class="wrap docs-shell" data-docs-spa data-titles='{titles_json}' data-leads='{leads_json}'>
+  <nav class="guide-tabs" id="topics"><a href="../">File Explorer</a><a href="/#packages">Packages</a><a href="https://packagist.org/packages/ardavan/filament-file-explorer">Packagist</a><button class="switch-theme">Switch theme</button></nav>
+  <div class="docs-shell" data-docs-spa data-titles='{titles_json}' data-leads='{leads_json}'>
     <aside class="docs-side">
+      <button class="open-search"><span class="lens"></span>Search</button>
       <h4>Documentation</h4>
       <nav aria-label="Guide pages">{nav}</nav>
       <h4 style="margin-top:1rem">Resources</h4>
@@ -564,8 +551,14 @@ def build_guide_spa():
       </nav>
     </aside>
     <article class="docs-main">
-      {panels}
+      <nav class="library-crumb"><ol><li><a href="/">Developer library</a></li><li><a href="../">Filament File Explorer</a></li><li aria-current="page" data-current>Overview</li></ol></nav>
+      <div class="vp-doc">
+        <h1 data-doc-title>Overview</h1>
+        <p data-doc-lead>{GUIDE_LEADS["overview"]}</p>
+        {panels}
+      </div>
     </article>
+    <aside class="guide-outline"><h4>On this page</h4><div data-outline></div></aside>
   </div>
 </main>
 {author_block("../")}

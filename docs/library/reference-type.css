@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Timeless Sans'; font-style: normal; font-weight: 400 449; font-display: swap;
+  src: url('./TimelessSans-Regular-jBootILQ.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Timeless Sans'; font-style: normal; font-weight: 450 650; font-display: swap;
+  src: url('./TimelessSans-Medium-B9ojBKWm.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 100 700; font-display: swap;
+  src: url('./IBMPlexMono-Var-Roman-6UH-6Itl.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Estedad'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('./Estedad-Variable.woff2') format('woff2');
+}
