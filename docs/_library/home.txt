@@ -1,0 +1,61 @@
+<div class="dl dl-home dl-wrap" dir="ltr">
+   <section id="home" class="dl-hero">
+    <h1>Filament File Explorer<span>.</span></h1>
+    <div><p>Browse folders, upload files and attach media to records in Filament v4 and v5 with Spatie Media Library.</p><a class="dl-cta" target="_self" href="guide/#installation">Install the plugin <span>↓</span></a></div>
+   </section>
+   <nav class="dl-quick" aria-label="Shortcuts">
+    <a href="guide/#explorer" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg><span>Explorer</span><strong>Browse folders ↗</strong></a>
+    <a href="guide/#form-picker" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l6 6L21 6"/></svg><span>Form picker</span><strong>Select media ↗</strong></a>
+    <a href="guide/#authorization" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7v5c0 5 6 8 9 9 3-1 9-4 9-9V7zM8 12l3 3 5-6"/></svg><span>Permissions</span><strong>Control access ↗</strong></a>
+    <a href="#screenshots" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Screenshots</span><strong>Preview the UI ↗</strong></a>
+   </nav>
+   <div class="dl-tabs" role="group" aria-label="Filter">
+    <button data-filter="all" aria-pressed="true">All topics</button>
+    <button data-filter="start" aria-pressed="false">Setup</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="reference" aria-pressed="false">Reference</button>
+   </div>
+   <section class="dl-group" id="start">
+
+    <header><h2>Getting started</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="guide/#installation">
+      <small aria-hidden="true">01</small>
+      <div><h3>Installation</h3><p>Install the package and register the plugin in your panel.</p><code>composer require ardavan/filament-file-explorer</code></div>
+      <small>Composer</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="guide/#configuration">
+      <small aria-hidden="true">02</small>
+      <div><h3>Configuration</h3><p>Choose how files and folders work in your application.</p></div>
+      <small>Laravel</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section><section class="dl-group" id="components">
+
+    <header><h2>Panel components</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="guide/#explorer">
+      <small aria-hidden="true">01</small>
+      <div><h3>Explorer</h3><p>Navigate folders and manage your media library.</p></div>
+      <small>Panel</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="guide/#files-table">
+      <small aria-hidden="true">02</small>
+      <div><h3>Files table</h3><p>Work with files in a Filament table.</p></div>
+      <small>Tables</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="guide/#form-picker">
+      <small aria-hidden="true">03</small>
+      <div><h3>Form picker</h3><p>Attach existing media from a form.</p></div>
+      <small>Forms</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section><section class="dl-group" id="reference">
+
+    <header><h2>Developer reference</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="guide/#authorization">
+      <small aria-hidden="true">01</small>
+      <div><h3>Authorization</h3><p>Control which files each user can manage.</p></div>
+      <small>Access</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="guide/#helpers">
+      <small aria-hidden="true">02</small>
+      <div><h3>Helpers and usage</h3><p>Use the plugin in your application code.</p></div>
+      <small>PHP</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="guide/#overview">
+      <small aria-hidden="true">03</small>
+      <div><h3>Overview</h3><p>See the complete plugin guide.</p></div>
+      <small>Guide</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section>
+  </div>

@@ -336,78 +336,9 @@ php artisan filament-file-explorer:make-authorizer ProjectFileExplorerAuthorizer
     }
 
 
-def nav_link(href: str, label: str, active: bool = False) -> str:
-    cls = "nav-link is-active" if active else "nav-link"
-    return f'''<a class="{cls}" href="{href}">
-  <span class="corner corner-tl">{CORNER}</span>
-  <span>{label}</span>
-  <span class="corner corner-br">{CORNER}</span>
-</a>'''
-
-
-def header(prefix: str, active: str | None = None) -> str:
-    home = f"{prefix}index.html" if prefix else "./"
-    # Home → guide/; inside guide SPA → index.html
-    docs = "index.html" if prefix else "guide/"
-    features = "#features" if not prefix else f"{prefix}index.html#features"
-    return f'''
-<header class="site-header">
-  <div class="wrap header-bar">
-    <div class="header-left">
-      <a class="brand-cell" href="{home}" aria-label="Filament File Explorer home">
-        <span class="plugin-mark"><img src="{prefix}images/logo.png" alt="" width="32" height="32" decoding="async"></span>
-        <span class="plugin-title">File Explorer<small>for Filament</small></span>
-      </a>
-      <a class="filament-logo-link" href="https://ardavanshamroshan.github.io/#packages">Packages ↗</a>
-      <nav class="nav-desktop" aria-label="Primary">
-        {nav_link(home if not prefix else f"{prefix}", "Home", active == "home")}
-        {nav_link(features, "Features")}
-        {nav_link(docs, "Docs", active == "docs")}
-        {nav_link("https://github.com/ardavanshamroshan/filament-file-explorer", "GitHub")}
-      </nav>
-    </div>
-    <div class="header-right">
-      <div class="header-actions">
-        <a class="gh-stars" href="https://github.com/ardavanshamroshan/filament-file-explorer" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
-          <div class="star-wrap">{STAR}</div>
-          <span>Star</span>
-        </a>
-        <a class="docs-cta-link" href="{docs}">Docs</a>
-      </div>
-      <button type="button" class="menu-toggle" data-menu-open aria-label="Open menu">Menu</button>
-    </div>
-  </div>
-  <div class="mobile-overlay" data-mobile-menu data-menu-close hidden></div>
-  <div class="mobile-panel" data-mobile-menu hidden>
-    <div class="mobile-handle"></div>
-    <a href="https://ardavanshamroshan.github.io/#packages" data-menu-close>All packages</a>
-    <a href="{home}" data-menu-close>Home</a>
-    <a href="{docs}" data-menu-close>Documentation</a>
-    <a href="https://github.com/ardavanshamroshan/filament-file-explorer" data-menu-close>GitHub</a>
-    <a href="https://ardavanshamroshan.ir" data-menu-close>ardavanshamroshan.ir</a>
-    <a href="#" data-menu-close style="margin-top:.5rem;font-weight:600">Close</a>
-  </div>
-</header>
-'''
-
-
-def footer(prefix: str) -> str:
-    home = "./" if not prefix else f"{prefix}"
-    docs = "guide/" if not prefix else "index.html"
-    return f'''
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <div>MIT © <a href="https://ardavanshamroshan.ir" style="font-weight:700;color:var(--color-stone-800)">Ardavan Shamroshan</a></div>
-    <div class="footer-links">
-      <a href="{home}">Home</a>
-      <a href="{docs}">Docs</a>
-      <a href="https://github.com/ardavanshamroshan/filament-file-explorer">GitHub</a>
-      <a href="https://filamentphp.com" target="_blank" rel="noopener">Filament</a>
-      <a href="https://ardavanshamroshan.ir">ardavanshamroshan.ir</a>
-    </div>
-  </div>
-</footer>
-'''
+def partial(name: str) -> str:
+    """Static components exported by the Developer library template."""
+    return (ROOT / "_library" / f"{name}.txt").read_text(encoding="utf-8")
 
 
 def author_block(prefix: str) -> str:
@@ -442,7 +373,7 @@ def author_block(prefix: str) -> str:
 def minify_css(s: str) -> str:
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
     s = re.sub(r"\s+", " ", s)
-    s = re.sub(r"\s*([{}:;,>~+])\s*", r"\1", s)
+    s = re.sub(r"\s*([{};,>~])\s*", r"\1", s)
     return s.strip()
 
 
@@ -453,10 +384,9 @@ def minify_html(s: str) -> str:
 
 
 def shell(title: str, description: str, body: str, prefix: str = "", active: str | None = None, og_image: str = "images/cover.png") -> str:
-    css_href = f"{prefix}assets/site.min.css?v=paths"
+    css_href = f"{prefix}assets/site.min.css?v=filament3"
     js_href = f"{prefix}assets/site.min.js"
     icon = f"{prefix}images/logo.png"
-    fonts = "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700&family=Roboto+Mono:wght@400;500&display=swap"
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -469,18 +399,16 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 <meta property="og:image" content="https://ardavanshamroshan.github.io/filament-file-explorer/{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{icon}" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{fonts}" rel="stylesheet">
+{partial("guide" if prefix else "head")}
 <link rel="stylesheet" href="{css_href}">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="{js_href}"></script>
 </head>
-<body>
-{header(prefix, active)}
+<body class="dl-static">
+{partial("header")}
 {body}
 {author_block(prefix) if not prefix else ""}
-{footer(prefix)}
+{partial("footer")}
 </body>
 </html>'''
     return minify_html(html)
@@ -489,39 +417,7 @@ def shell(title: str, description: str, body: str, prefix: str = "", active: str
 def build_index():
     body = f'''
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">
-          <img src="images/logo.png" alt="" width="16" height="16" style="width:1rem;height:1rem;border-radius:.25rem">
-          Filament v4 · v5 · Spatie Media Library
-        </div>
-        <h1>Filament File Explorer</h1>
-        <p class="lead">Browse, upload and organize files for each record in your Filament panel. Switch between a folder tree and a searchable table.</p>
-        <div class="hero-actions cta-row">
-          {honey_btn("guide/#installation", "Get started", rocket=True)}
-          {ghost_btn("https://github.com/ardavanshamroshan/filament-file-explorer", "View on GitHub")}
-        </div>
-        <div class="hero-meta">
-          <span><strong>PHP</strong> 8.2+</span>
-          <span><strong>Laravel</strong> 11–13</span>
-          <span><strong>Filament</strong> 4 &amp; 5</span>
-          <span><strong>MIT</strong> license</span>
-        </div>
-      </div>
-      <div class="hero-art">
-        <img src="images/cover.png" alt="Filament File Explorer cover" width="1536" height="1024" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-      </div>
-    </div>
-  </section>
-
-  <nav class="wrap library-path" aria-label="Start here">
-    <a href="guide/#installation"><small>01 · Install</small>Set up the plugin ↗</a>
-    <a href="guide/#explorer"><small>02 · Explore</small>Browse a record ↗</a>
-    <a href="guide/#form-picker"><small>03 · Integrate</small>Add a form picker ↗</a>
-    <a href="guide/#authorization"><small>04 · Configure</small>Set permissions ↗</a>
-  </nav>
-
+  {partial("home")}
   <section class="section" id="features">
     <div class="wrap">
       <div class="section-head">
@@ -597,7 +493,7 @@ php artisan vendor:publish --tag=filament-file-explorer-assets --force''', "bash
       <div class="cta-band" style="margin-top:1.5rem">
         <div>
           <h2>Ready for your panel?</h2>
-          <p>SPA docs: install, explorer, helpers, authorizers — no reload.</p>
+          <p>Explore installation, file browsing and authorization.</p>
         </div>
         <div class="cta-row">
           {honey_btn("guide/#installation", "Get started", rocket=True)}
@@ -642,7 +538,7 @@ def build_guide_spa():
       <div>
         <div class="eyebrow">
           <img src="../images/logo.png" alt="" width="16" height="16" style="width:1rem;height:1rem;border-radius:.25rem">
-          Documentation
+          <a href="../">Filament File Explorer</a>
         </div>
         <h1 data-doc-title>Overview</h1>
         <p class="lead" data-doc-lead>{GUIDE_LEADS["overview"]}</p>
