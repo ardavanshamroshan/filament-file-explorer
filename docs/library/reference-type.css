@@ -13,7 +13,7 @@
 }
 @font-face {
   font-family: 'Estedad'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('/library/Estedad-Variable.woff2') format('woff2'), url('./Estedad-Variable.woff2') format('woff2');
+  src: url('/library/persian.woff2') format('woff2'), url('./persian.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 100 700; font-display: swap;
@@ -24,5 +24,5 @@
 @font-face {
   font-family: 'Estedad Arabic'; font-style: normal; font-weight: 100 900; font-display: swap;
   unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
-  src: url('/library/Estedad-Variable.woff2') format('woff2'), url('./Estedad-Variable.woff2') format('woff2');
+  src: url('/library/persian.woff2') format('woff2'), url('./persian.woff2') format('woff2');
 }

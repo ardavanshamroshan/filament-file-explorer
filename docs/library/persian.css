@@ -1,0 +1,91 @@
+/* Direction comes from the locale. Keep article typography independent of
+   the compact English scale and Material's rem-based root size. */
+html:lang(fa) {
+  --fa-font: Estedad, Tahoma, sans-serif;
+  --md-text-font: var(--fa-font);
+  --vp-font-family-base: var(--fa-font);
+}
+html:lang(fa) body :is(.journal,.Layout,.md-typeset,.md-nav,.md-header,.package-tabs,.VPLocalSearchBox,.search-dialog) {
+  font-family: var(--fa-font);
+  letter-spacing: normal;
+}
+html:lang(fa) body :is(.journal,.Layout,.md-typeset,.md-header,.md-nav,.VPLocalSearchBox,.search-dialog) :is(h1,h2,h3,h4,h5,h6,p,li,summary,th,td,a,span,button,label,input,select,.text,.outline-title,.md-nav__title) {
+  letter-spacing: normal;
+}
+html:lang(fa) body .journal :is(.nav-links,.open-search,.languages,.filters button,.section-label,.category,.read,.group-name,.browse,.sequence,.item-count),
+html:lang(fa) body :is(.path-trail,.reader-study-link,.reader-edition-select select,.reader-markdown,.outline-title,.md-nav__title,.md-nav__link,.DocSearch-Button) {
+  font-family: var(--fa-font);
+}
+html:lang(fa) body .journal :is(.intro,.author,.topic-copy,.card-copy) p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+html:lang(fa) body .journal :is(.intro h1,.topic-copy h3,.card-copy h3,.author h2,.launch b) {line-height:1.55}
+html:lang(fa) body .journal :is(.launch a,.filters button,.intro .browse) {min-height:44px}
+html:lang(fa) body .journal .launch a {height:auto}
+html:lang(fa) body .journal :is(.filters button,.nav-links,.group-name) {line-height:1.75}
+html:lang(fa) body :is(.Layout .vp-doc,article.md-typeset) :is(p,li:not(.path-trail li),summary) {
+  font-size:16px;
+  line-height:1.9;
+}
+html:lang(fa) body :is(.Layout .vp-doc,article.md-typeset) :is(h1,h2,h3,h4,h5,h6) {line-height:1.6}
+html:lang(fa) body :is(.Layout .vp-doc,article.md-typeset) table:not([class]) :is(th,td) {
+  font-size:14px;
+  line-height:1.8;
+  text-align:start;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+html:lang(fa) body :is(.vp-doc,.md-typeset) :is(pre,code,kbd,samp,.highlight,[class^="language-"]),
+html:lang(fa) body :is(.topics code,.DocSearch-Button-Keys,.mint-lang__seg,.search-escape,.back-button) {
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:start;
+  letter-spacing:normal;
+}
+html:lang(fa) :is(.vp-doc,.md-typeset) :is(pre,code,kbd,samp) {font-family:'IBM Plex Mono',Estedad,monospace}
+html:lang(fa) :is(.vp-doc,.md-typeset) :not(pre)>code {font-size:.875em}
+html:lang(fa) :is(.vp-doc,.md-typeset) :is(p,td,th)[dir=ltr] {text-align:start}
+html:lang(fa) .vp-doc :is(ul,ol) {padding-inline:1.65em 0}
+html:lang(fa) .vp-doc ol {list-style-type:persian}
+html:lang(fa) .vp-doc blockquote {
+  border-inline-start:3px solid var(--reader-rule); border-inline-end:0;
+  padding-inline:1em 0;
+}
+html:lang(fa) .Layout .VPSidebar {inset-inline:0 auto}
+html:lang(fa) .Layout .VPSidebar #VPSidebarNav .item .text,
+html:lang(fa) .Layout .VPDocOutlineItem .outline-link {line-height:1.8}
+html:lang(fa) .Layout .DocSearch-Button-Placeholder {padding-inline:8px 0}
+html:lang(fa) .Layout .VPNavBarSearch .DocSearch-Button {justify-content:space-between}
+html:lang(fa) .Layout .DocSearch-Button-Keys {margin-inline:0 auto}
+html:lang(fa) .Layout .VPDocAsideOutline .outline-title {font-size:13px;line-height:1.8}
+html:lang(fa) .Layout .VPLocalNavOutlineDropdown .items {inset-inline:auto 0}
+html:lang(fa) .Layout .VPLocalNavOutlineDropdown button:not(:has(.icon))::after {transform:none}
+html:lang(fa) body :is(.search-dialog,.VPLocalSearchBox .shell,.md-search__inner) :is(input,.search-hint,.results,.md-search-result) {
+  font-family:var(--fa-font);
+  line-height:1.8;
+}
+html:lang(fa) input[dir=auto] {text-align:start}
+html:lang(fa) input[dir=auto]:placeholder-shown {direction:rtl}
+@media (max-width:959px) {
+  html:lang(fa) .Layout .VPSidebar:not(.open) {transform:translateX(100%)}
+  html:lang(fa) .Layout .VPSidebar {padding-inline:0}
+  html:lang(fa) .Layout .VPSidebar .curtain {margin-inline:0}
+  html:lang(fa) .Layout #VPSidebarNav .item .link {display:flex;align-items:center;min-height:44px}
+  html:lang(fa) .Layout .VPLocalNav .menu {margin-inline:0}
+}
+html:lang(fa) body .journal .intro h1[dir=ltr] {text-align:end}
+html:lang(fa) body nav.path-trail[aria-label] ol>li {font-size:inherit;line-height:inherit}
+html:lang(fa) body .journal .mast .study,
+html:lang(fa) body .journal .topics .sequence,
+html:lang(fa) body .Layout .VPNavBar a.reader-study-link,
+html:lang(fa) body .Layout .vp-doc :is(.qa-controls,.cx-sizes) button,
+html:lang(fa) body .Layout :is(.reader-track,.DocSearch-Button-Placeholder),
+html:lang(fa) body .md-header .md-header__source .md-source,
+html:lang(fa) body .md-header .md-source .md-source__repository::before {font-family:var(--fa-font)}
+html:lang(fa) body .journal .topics .sequence {font-size:13px;font-variant-numeric:tabular-nums}
+html:lang(fa) body .journal .mast .open-search kbd {font-family:system-ui,sans-serif}
+html:lang(fa) body .journal .mast .open-search kbd span {font-family:inherit}
+html:lang(fa) .vp-doc [dir=ltr]:lang(en) {font-family:system-ui,sans-serif}
+html:lang(fa) .vp-doc table[dir=ltr] {margin-inline:0}
+html:lang(en) bdi:lang(fa) {font-family:Estedad,Tahoma,sans-serif;letter-spacing:normal}
