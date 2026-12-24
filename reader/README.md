@@ -1,18 +1,12 @@
-# Package documentation
+# Documentation
 
-Use Node 22 and Python 3. Run these commands from the repository root.
+Edit the Markdown under `reader/guide`. The shared build preserves older hash and HTML links.
+
+The [Developer Library](https://github.com/ardavanshamroshan/ardavanshamroshan.github.io/tree/main/template) owns the template, controls, typography and color palettes. Place both repositories side by side. From the library checkout, use Node 22 and Python 3 to build the current documentation.
 
 ```sh
-npm ci --prefix reader
-npm run build --prefix reader
+npm ci
+npm run build -- filament-file-explorer
 ```
 
-Edit guide articles under `reader/guide` and the sidebar in `reader/book.mjs`.
-The build regenerates the home page and the VitePress articles, including
-redirects from the previous hash and HTML links. GitHub Pages serves
-`docs/` from main, so commit the generated files with the sources.
-
-The reader imports the navigation, controls, typography, direction handling
-and styles from the AI Skills revision pinned in `package.json`. Update
-that revision and the lockfile together across the three package readers.
-The package tabs and article slots live in `.vitepress/theme/Layout.vue`.
+Review `dist/filament-file-explorer/` before updating the generated pages and assets under `docs/`. Keep the Markdown and screenshots. The build does not publish.

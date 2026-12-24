@@ -1,1 +1,0 @@
-{"installation":["Setup","start"],"configuration":["Setup","start"],"explorer":["Components","components"],"files-table":["Components","components"],"form-picker":["Components","components"],"authorization":["Reference","reference"],"helpers":["Reference","reference"],"overview":["Reference","reference"]}

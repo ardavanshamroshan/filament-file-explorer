@@ -1,4 +1,0 @@
-<link rel="stylesheet" href="library/site.min.css?v=fa2">
-<link rel="preload" href="/library/TimelessSans-Medium-B9ojBKWm.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
-<script type="module">import {connect} from './library/controls.js?v=fa2';connect()</script>
