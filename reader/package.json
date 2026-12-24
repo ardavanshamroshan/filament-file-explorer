@@ -1,0 +1,11 @@
+{
+  "name": "package-docs",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "ai-skills": "https://codeload.github.com/ardavanshamroshan/ai-skills/tar.gz/2f64f0c09ca61fcbe1b74eaf1edf8a4ab4a2f179",
+    "vitepress": "1.6.4",
+    "vue": "^3.5.21"
+  }
+}
